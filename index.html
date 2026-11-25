@@ -594,18 +594,6 @@
             text-align: center;
             transition: all 0.15s ease;
         }
-        .btn-register {
-            background: var(--accent);
-            color: white;
-            grid-column: span 2;
-            font-size: 14px;
-            padding: 13.5px;
-            box-shadow: 0 4px 12px rgba(217, 107, 67, 0.25);
-        }
-        .btn-register:hover {
-            background: var(--accent-hover);
-            transform: translateY(-1px);
-        }
         .btn-whatsapp { background: #1F7A53; color: white; }
         .btn-whatsapp:hover { background: #186242; }
         .btn-print { background: #475569; color: white; }
@@ -718,9 +706,6 @@
                 </div>
 
                 <div class="action-buttons">
-                    <button type="button" class="btn-action btn-register" onclick="proceedToRegistration()">
-                        Terus Daftar Online (Bawa Pilihan Ini)
-                    </button>
                     <a href="#" id="btnWhatsAppShare" target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp" onclick="return handleWhatsAppClick(event)">
                         WhatsApp Kiraan
                     </a>
@@ -1369,48 +1354,6 @@ function calculateTotalFees() {
             waBtn.href = buildWhatsAppUrl(plainTextSummaryForWA);
         }
     }
-}
-
-function encodeUtf8ToBase64(str) {
-    var bytes = new TextEncoder().encode(str);
-    var binString = Array.from(bytes, function(byte) {
-        return String.fromCodePoint(byte);
-    }).join("");
-    return btoa(binString);
-}
-
-function proceedToRegistration() {
-    var payload = [];
-    for (var i = 1; i <= activeChildCount; i++) {
-        var status = document.getElementById('radioLama_' + i).checked ? 'LAMA' : 'BARU';
-        var grade = document.getElementById('grade2027_' + i).value;
-        var format = document.getElementById('classFormat_' + i).value;
-        var pkgEl = document.getElementById('packageSelect_' + i);
-        var pkg = pkgEl ? pkgEl.value : '';
-        var selectedSubjects = Array.from(document.querySelectorAll('.subj-item-' + i + ':checked')).map(function(cb) {
-            return cb.value;
-        });
-
-        if (grade || selectedSubjects.length > 0) {
-            payload.push({
-                status: status,
-                studentName: "",
-                grade2027: grade,
-                branchSelect: "",
-                classFormat: format,
-                packageSelect: pkg,
-                selectedSubjects: selectedSubjects
-            });
-        }
-    }
-
-    if (payload.length === 0) {
-        window.location.href = 'index.html';
-        return;
-    }
-
-    var encodedData = encodeUtf8ToBase64(JSON.stringify(payload));
-    window.location.href = 'index.html?prefill=' + encodeURIComponent(encodedData);
 }
 
 function handleWhatsAppClick(e) {
