@@ -1,1379 +1,2117 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Yuran - Pusat Tuisyen Teraju Didik (PTTD)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { 
-            --primary: #1F4552;          /* Deep Teal PTTD */
-            --primary-dark: #15313B;
-            --primary-soft: #EEF6F5;
-            --primary-border: #9CC2BC;
-            --accent: #D96B43;           /* Warm Terracotta CTA */
-            --accent-hover: #C25831;
-            --bg: #F6F8FA;
-            --card-bg: #FFFFFF;
-            --text-main: #0F172A;
-            --text-secondary: #475569;
-            --text-muted: #64748B;
-            --border: #E2E8F0;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-            --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.07);
-            --radius-lg: 16px;
-            --radius-md: 11px;
-            --radius-sm: 8px;
-        }
-        
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kalkulator Yuran - Pusat Tuisyen Teraju Didik (PTTD)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { 
+--primary: #1F4552; /* Deep Teal PTTD */
+--primary-dark: #15313B;
+--primary-soft: #EEF6F5;
+--primary-border: #9CC2BC;
+--accent: #D96B43; /* Warm Terracotta CTA */
+--accent-hover: #C25831;
+--bg: #F6F8FA;
+--card-bg: #FFFFFF;
+--text-main: #0F172A;
+--text-secondary: #475569;
+--text-muted: #64748B;
+--border: #E2E8F0;
+--shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+--shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.07);
+--radius-lg: 16px;
+--radius-md: 11px;
+--radius-sm: 8px;
+}
+*, *::before, *::after {
+box-sizing: border-box;
+}
 
-        html, body {
-            min-height: 100%;
-            margin: 0;
-            padding: 0;
-            background: var(--bg);
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            color: var(--text-main);
-            -webkit-font-smoothing: antialiased;
-        }
+html, body {
+min-height: 100%;
+margin: 0;
+padding: 0;
+background: var(--bg);
+font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+color: var(--text-main);
+-webkit-font-smoothing: antialiased;
+}
 
-        body {
-            padding: 24px 20px 90px;
-        }
-        
-        .page-wrapper {
-            max-width: 1140px;
-            margin: 0 auto;
-        }
+body {
+padding: 24px 20px 90px;
+}
+.page-wrapper {
+max-width: 1140px;
+margin: 0 auto;
+}
 
-        /* HEADER */
-        .top-bar {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 18px 24px;
-            margin-bottom: 22px;
-            box-shadow: var(--shadow-sm);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .brand-wrap {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .header-logo {
-            height: 54px;
-            width: auto;
-            max-width: 150px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-        .title-group h1 {
-            color: var(--primary);
-            margin: 0;
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-        .title-group p {
-            margin: 4px 0 0 0;
-            color: var(--text-muted);
-            font-size: 13.5px;
-        }
-        .session-pill {
-            background: var(--primary-soft);
-            color: var(--primary);
-            border: 1px solid #CBE0DC;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 6px 13px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        @media (max-width: 520px) {
-            .header-logo {
-                height: 44px;
-            }
-        }
+/* HEADER */
+.top-bar {
+background: var(--card-bg);
+border: 1px solid var(--border);
+border-radius: var(--radius-lg);
+padding: 18px 24px;
+margin-bottom: 22px;
+box-shadow: var(--shadow-sm);
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+flex-wrap: wrap;
+}
+.brand-wrap {
+display: flex;
+align-items: center;
+gap: 14px;
+}
+.header-logo {
+height: 54px;
+width: auto;
+max-width: 150px;
+object-fit: contain;
+flex-shrink: 0;
+}
+.title-group h1 {
+color: var(--primary);
+margin: 0;
+font-size: 20px;
+font-weight: 800;
+letter-spacing: -0.02em;
+}
+.title-group p {
+margin: 4px 0 0 0;
+color: var(--text-muted);
+font-size: 13.5px;
+}
+.session-pill {
+background: var(--primary-soft);
+color: var(--primary);
+border: 1px solid #CBE0DC;
+font-size: 12px;
+font-weight: 700;
+padding: 6px 13px;
+border-radius: 999px;
+white-space: nowrap;
+}
+@media (max-width: 520px) {
+.header-logo {
+height: 44px;
+}
+}
 
-        /* SUSUN ATUR 2 KOLUM */
-        .split-layout {
-            display: grid;
-            grid-template-columns: 1.25fr 0.95fr;
-            gap: 24px;
-            align-items: start;
-        }
-        @media (max-width: 880px) {
-            body { padding: 14px 14px 96px; }
-            .split-layout {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-        }
+/* SUSUN ATUR 2 KOLUM */
+.split-layout {
+display: grid;
+grid-template-columns: 1.25fr 0.95fr;
+gap: 24px;
+align-items: start;
+}
+@media (max-width: 880px) {
+body { padding: 14px 14px 96px; }
+.split-layout {
+grid-template-columns: 1fr;
+gap: 18px;
+}
+}
 
-        /* KAD ANAK (PANEL KIRI) */
-        .child-card-block { 
-            background: var(--card-bg); 
-            border: 1px solid var(--border); 
-            border-radius: var(--radius-lg); 
-            padding: 22px; 
-            margin-bottom: 16px; 
-            box-shadow: var(--shadow-sm);
-            transition: box-shadow 0.2s ease;
-        }
-        .child-card-block:hover {
-            box-shadow: var(--shadow-md);
-        }
-        .child-card-header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            padding-bottom: 14px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid #F1F5F9;
-        }
-        .child-title-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .child-num-circle {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            font-size: 13px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .child-badge-text {
-            font-weight: 800;
-            font-size: 14.5px;
-            color: var(--primary);
-            letter-spacing: 0.01em;
-        }
-        .btn-remove-child {
-            background: #FEF2F2;
-            color: #DC2626;
-            border: 1px solid #FECACA;
-            padding: 5px 11px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 600;
-            transition: all 0.15s;
-        }
-        .btn-remove-child:hover {
-            background: #FEE2E2;
-        }
+/* KAD PELAJAR (PANEL KIRI) */
+.child-card-block { 
+background: var(--card-bg); 
+border: 1px solid var(--border); 
+border-radius: var(--radius-lg); 
+padding: 22px; 
+margin-bottom: 16px; 
+box-shadow: var(--shadow-sm);
+transition: box-shadow 0.2s ease;
+}
+.child-card-block:hover {
+box-shadow: var(--shadow-md);
+}
+.child-card-header { 
+display: flex; 
+justify-content: space-between; 
+align-items: center;
+padding-bottom: 14px;
+margin-bottom: 18px;
+border-bottom: 1px solid #F1F5F9;
+}
+.child-title-wrap {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.child-num-circle {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background: var(--primary);
+color: white;
+font-size: 13px;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.child-badge-text {
+font-weight: 800;
+font-size: 14.5px;
+color: var(--primary);
+letter-spacing: 0.01em;
+}
+.btn-remove-child {
+background: #FEF2F2;
+color: #DC2626;
+border: 1px solid #FECACA;
+padding: 5px 11px;
+border-radius: 7px;
+cursor: pointer;
+font-size: 12px;
+font-weight: 600;
+transition: all 0.15s;
+}
+.btn-remove-child:hover {
+background: #FEE2E2;
+}
 
-        .form-section {
-            margin-bottom: 18px;
-        }
-        .form-section:last-child {
-            margin-bottom: 0;
-        }
+.form-section {
+margin-bottom: 16px;
+}
+.form-section:last-child {
+margin-bottom: 0;
+}
 
-        .step-label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-secondary);
-            margin: 0 0 8px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+.step-label {
+font-size: 12px;
+font-weight: 700;
+color: var(--text-secondary);
+margin: 0 0 7px 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
 
-        /* RADIO CARDS (STATUS PELAJAR) */
-        .pill-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        @media (max-width: 440px) {
-            .pill-row { grid-template-columns: 1fr; }
-        }
-        .radio-card { 
-            border: 1.5px solid var(--border); 
-            padding: 11px 14px; 
-            border-radius: var(--radius-md); 
-            cursor: pointer; 
-            background: #FFFFFF;
-            transition: all 0.16s ease;
-            user-select: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .radio-card:hover {
-            border-color: var(--primary-border);
-            background: #FAFCFC;
-        }
-        .radio-card input { display: none; }
-        .radio-dot {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 2px solid #CBD5E1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: all 0.15s;
-        }
-        .radio-card.active { 
-            border-color: var(--primary); 
-            background: var(--primary-soft); 
-        }
-        .radio-card.active .radio-dot {
-            border-color: var(--primary);
-            background: var(--primary);
-        }
-        .radio-card.active .radio-dot::after {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: white;
-        }
-        .radio-info strong {
-            display: block;
-            font-size: 13.5px;
-            color: var(--text-main);
-        }
-        .radio-card.active .radio-info strong {
-            color: var(--primary);
-        }
-        .radio-info small {
-            display: block;
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 1px;
-        }
+/* RADIO CARDS (STATUS PELAJAR) */
+.pill-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+@media (max-width: 440px) {
+.pill-row { grid-template-columns: 1fr; }
+}
+.radio-card { 
+border: 1.5px solid var(--border); 
+padding: 11px 14px; 
+border-radius: var(--radius-md); 
+cursor: pointer; 
+background: #FFFFFF;
+transition: all 0.16s ease;
+user-select: none;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+.radio-card:hover {
+border-color: var(--primary-border);
+background: #FAFCFC;
+}
+.radio-card input { display: none; }
+.radio-dot {
+width: 18px;
+height: 18px;
+border-radius: 50%;
+border: 2px solid #CBD5E1;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+transition: all 0.15s;
+}
+.radio-card.active { 
+border-color: var(--primary); 
+background: var(--primary-soft); 
+}
+.radio-card.active .radio-dot {
+border-color: var(--primary);
+background: var(--primary);
+}
+.radio-card.active .radio-dot::after {
+content: "";
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: white;
+}
+.radio-info strong {
+display: block;
+font-size: 13.5px;
+color: var(--text-main);
+}
+.radio-card.active .radio-info strong {
+color: var(--primary);
+}
+.radio-info small {
+display: block;
+font-size: 11.5px;
+color: var(--text-muted);
+margin-top: 1px;
+}
 
-        /* DROPDOWN SELECT */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+/* INPUT & DROPDOWN SELECT */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
 
-        .select-wrap {
-            position: relative;
-        }
-        select { 
-            appearance: none;
-            -webkit-appearance: none;
-            padding: 11px 36px 11px 13px; 
-            border: 1.5px solid #CBD5E1; 
-            border-radius: var(--radius-md); 
-            font-family: inherit;
-            font-size: 13.5px; 
-            font-weight: 600;
-            color: var(--text-main);
-            outline: none; 
-            width: 100%; 
-            background-color: white;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            cursor: pointer;
-            transition: border-color 0.15s, box-shadow 0.15s;
-        }
-        select:hover { border-color: #94A3B8; }
-        select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31, 69, 82, 0.1); }
+.select-wrap {
+position: relative;
+}
+input[type="text"], select { 
+padding: 11px 13px; 
+border: 1.5px solid #CBD5E1; 
+border-radius: var(--radius-md); 
+font-family: inherit;
+font-size: 13.5px; 
+font-weight: 600;
+color: var(--text-main);
+outline: none; 
+width: 100%; 
+background-color: white;
+transition: border-color 0.15s, box-shadow 0.15s;
+}
+input[type="text"]::placeholder {
+font-weight: 400;
+color: #94A3B8;
+}
+select { 
+appearance: none;
+-webkit-appearance: none;
+padding-right: 36px;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: right 12px center;
+cursor: pointer;
+}
+select:disabled {
+background-color: #F1F5F9;
+color: #64748B;
+cursor: not-allowed;
+}
+input[type="text"]:hover, select:hover:not(:disabled) { border-color: #94A3B8; }
+input[type="text"]:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31, 69, 82, 0.1); }
 
-        /* KOTAK SUBJEK */
-        .subject-box { 
-            background: #F8FAFC; 
-            border: 1px solid var(--border); 
-            border-radius: var(--radius-md); 
-            padding: 12px; 
-        }
-        .subject-grid { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 8px; 
-        }
-        @media (max-width: 480px) { .subject-grid { grid-template-columns: 1fr; } }
-        
-        .subj-checkbox-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 9px 11px;
-            border: 1.5px solid var(--border);
-            border-radius: 9px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 500;
-            background: white;
-            transition: all 0.14s ease;
-            user-select: none;
-        }
-        .subj-checkbox-card:hover:not(.disabled-card) {
-            border-color: var(--primary-border);
-            transform: translateY(-1px);
-        }
-        .subj-checkbox-card.checked {
-            background: var(--primary-soft);
-            border-color: var(--primary);
-            color: var(--primary);
-            font-weight: 600;
-        }
-        .subj-checkbox-card.disabled-card {
-            opacity: 0.88;
-            cursor: default;
-        }
-        .subj-left {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-        .subj-left input[type="checkbox"] {
-            display: none;
-        }
-        .custom-check {
-            width: 18px;
-            height: 18px;
-            border-radius: 5px;
-            border: 1.5px solid #CBD5E1;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: all 0.14s ease;
-        }
-        .subj-checkbox-card.checked .custom-check {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-        .subj-checkbox-card.checked .custom-check::after {
-            content: "✓";
-            color: white;
-            font-size: 11.5px;
-            font-weight: 800;
-        }
-        .mat-tag {
-            font-size: 10.5px;
-            font-weight: 600;
-            background: #F1F5F9;
-            color: var(--text-muted);
-            padding: 2px 7px;
-            border-radius: 6px;
-            white-space: nowrap;
-        }
-        .subj-checkbox-card.checked .mat-tag {
-            background: #D5E8E4;
-            color: var(--primary-dark);
-        }
+/* KOTAK KHAS: LAIN-LAIN & CUTI SEKOLAH DIS 2026 */
+.lain-lain-box {
+background: var(--primary-soft);
+border: 1.5px solid var(--primary-border);
+border-radius: var(--radius-md);
+padding: 13px;
+margin-bottom: 16px;
+display: none;
+}
+.lain-lain-title {
+font-size: 12.5px;
+font-weight: 700;
+color: var(--primary);
+margin-bottom: 10px;
+}
+.lain-lain-note {
+font-size: 11.5px;
+color: var(--primary-dark);
+margin-top: 8px;
+}
 
-        .empty-subj-hint {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 14px 8px;
-            color: var(--text-muted);
-            font-size: 12.5px;
-        }
+.dec26-holiday-box {
+background: #FFFBEB;
+border: 1.5px solid #FCD34D;
+border-radius: var(--radius-md);
+padding: 13px;
+margin-bottom: 16px;
+display: none;
+}
+.dec26-holiday-title {
+font-size: 12.5px;
+font-weight: 700;
+color: #92400E;
+margin-bottom: 3px;
+}
+.dec26-holiday-sub {
+font-size: 11.5px;
+color: #B45309;
+margin-bottom: 10px;
+line-height: 1.45;
+}
+.dec26-card {
+border-color: #FDE68A !important;
+}
+.dec26-card.checked {
+background: #FEF3C7 !important;
+border-color: #D97706 !important;
+color: #92400E !important;
+}
+.dec26-card.checked .custom-check {
+background: #D97706 !important;
+border-color: #D97706 !important;
+}
 
-        .asas-math-notice {
-            background: #FFF7ED;
-            border: 1px solid #FED7AA;
-            color: #9A3412;
-            border-radius: 8px;
-            padding: 8px 11px;
-            margin-top: 10px;
-            font-size: 12px;
-            font-weight: 500;
-            display: none;
-        }
+/* KOTAK SUBJEK */
+.subject-box { 
+background: #F8FAFC; 
+border: 1px solid var(--border); 
+border-radius: var(--radius-md); 
+padding: 12px; 
+}
+.subject-grid { 
+display: grid; 
+grid-template-columns: 1fr 1fr; 
+gap: 8px; 
+}
+@media (max-width: 480px) { .subject-grid { grid-template-columns: 1fr; } }
+.subject-grid.flexible-grid { grid-template-columns: 1fr; }
 
-        .btn-add-child {
-            background: white;
-            color: var(--primary);
-            border: 1.5px dashed var(--primary-border);
-            padding: 13px 16px;
-            border-radius: var(--radius-md);
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 13.5px;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.15s;
-        }
-        .btn-add-child:hover {
-            background: var(--primary-soft);
-            border-color: var(--primary);
-        }
+.flex-group-divider {
+font-size: 11.5px;
+font-weight: 700;
+color: var(--primary);
+background: var(--primary-soft);
+border: 1px solid #CBE0DC;
+padding: 6px 10px;
+border-radius: 7px;
+margin-top: 2px;
+}
+.subj-checkbox-card {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding: 9px 11px;
+border: 1.5px solid var(--border);
+border-radius: 9px;
+cursor: pointer;
+font-size: 13px;
+font-weight: 500;
+background: white;
+transition: all 0.14s ease;
+user-select: none;
+}
+.subj-checkbox-card:hover:not(.disabled-card) {
+border-color: var(--primary-border);
+transform: translateY(-1px);
+}
+.subj-checkbox-card.checked {
+background: var(--primary-soft);
+border-color: var(--primary);
+color: var(--primary);
+font-weight: 600;
+}
+.subj-checkbox-card.disabled-card {
+opacity: 0.88;
+cursor: default;
+}
+.subj-left {
+display: flex;
+align-items: center;
+gap: 9px;
+flex: 1;
+}
+.subj-left input[type="checkbox"] {
+display: none;
+}
+.custom-check {
+width: 18px;
+height: 18px;
+border-radius: 5px;
+border: 1.5px solid #CBD5E1;
+background: white;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+transition: all 0.14s ease;
+}
+.subj-checkbox-card.checked .custom-check {
+background: var(--primary);
+border-color: var(--primary);
+}
+.subj-checkbox-card.checked .custom-check::after {
+content: "✓";
+color: white;
+font-size: 11.5px;
+font-weight: 800;
+}
+.mat-tag {
+font-size: 10.5px;
+font-weight: 600;
+background: #F1F5F9;
+color: var(--text-muted);
+padding: 2px 7px;
+border-radius: 6px;
+white-space: nowrap;
+}
+.subj-checkbox-card.checked .mat-tag {
+background: #D5E8E4;
+color: var(--primary-dark);
+}
 
-        /* PANEL KANAN (RINGKASAN STICKY) */
-        .preview-column {
-            position: sticky;
-            top: 20px;
-        }
-        .receipt-card { 
-            background: var(--card-bg); 
-            border: 1px solid var(--border); 
-            border-radius: var(--radius-lg); 
-            padding: 22px; 
-            box-shadow: var(--shadow-md);
-        }
-        .receipt-title {
-            margin: 0 0 16px 0;
-            color: var(--primary);
-            font-size: 16px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #F1F5F9;
-            padding-bottom: 12px;
-        }
-        .live-dot {
-            font-size: 11px;
-            background: var(--primary-soft);
-            color: var(--primary);
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .live-dot::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #10B981;
-        }
+/* BARIS FLEKSIBEL */
+.flex-subject-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding: 7px 10px;
+border: 1.5px solid var(--border);
+border-radius: 9px;
+background: white;
+transition: all 0.14s ease;
+}
+.flex-subject-row.checked {
+background: var(--primary-soft);
+border-color: var(--primary);
+}
+.flex-subject-row label {
+display: flex;
+align-items: center;
+gap: 9px;
+flex: 1;
+cursor: pointer;
+font-size: 13px;
+font-weight: 500;
+margin: 0;
+user-select: none;
+}
+.flex-subject-row.checked label {
+color: var(--primary);
+font-weight: 600;
+}
+.flex-subject-row input[type="checkbox"] {
+display: none;
+}
+.flex-subject-row.checked .custom-check {
+background: var(--primary);
+border-color: var(--primary);
+}
+.flex-subject-row.checked .custom-check::after {
+content: "✓";
+color: white;
+font-size: 11.5px;
+font-weight: 800;
+}
+.flex-mode-select {
+width: auto !important;
+min-width: 155px;
+padding: 6px 30px 6px 10px !important;
+font-size: 12px !important;
+border-radius: 7px !important;
+background-color: white;
+border-color: var(--primary-border) !important;
+color: var(--primary);
+}
+.flex-mode-select:disabled {
+background-color: #F8FAFC !important;
+border-color: #E2E8F0 !important;
+color: #94A3B8;
+font-weight: 500;
+}
 
-        .empty-receipt {
-            background: #F8FAFC;
-            padding: 28px 18px;
-            border-radius: var(--radius-md);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 13.5px;
-            line-height: 1.55;
-            border: 1px dashed #CBD5E1;
-        }
+.empty-subj-hint {
+grid-column: 1 / -1;
+text-align: center;
+padding: 14px 8px;
+color: var(--text-muted);
+font-size: 12.5px;
+}
 
-        .breakdown-item-card {
-            background: #FAFBFD;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 14px;
-            margin-bottom: 12px;
-            font-size: 13px;
-        }
-        .breakdown-header {
-            font-weight: 800;
-            color: var(--primary);
-            font-size: 13.5px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-        .subj-count-pill {
-            font-size: 11px;
-            font-weight: 700;
-            background: #DCECE9;
-            color: var(--primary-dark);
-            padding: 2px 9px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-        .selected-subj-list {
-            font-size: 12px;
-            color: var(--text-secondary);
-            background: white;
-            border: 1px solid #EEF2F6;
-            padding: 7px 10px;
-            border-radius: 7px;
-            margin-bottom: 10px;
-            line-height: 1.45;
-        }
-        .calc-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 6px 0;
-            border-bottom: 1px dashed #E2E8F0;
-        }
-        .calc-row:last-of-type { border-bottom: none; }
-        .calc-desc strong { font-weight: 600; color: var(--text-main); }
-        .calc-formula { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
-        .calc-amount { font-weight: 700; color: var(--text-main); white-space: nowrap; font-size: 13.5px; }
-        
-        .subtotal-bar {
-            background: var(--primary-soft);
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin-top: 8px;
-            display: flex;
-            justify-content: space-between;
-            font-weight: 700;
-            color: var(--primary);
-            font-size: 13px;
-        }
+.asas-math-notice {
+background: #FFF7ED;
+border: 1px solid #FED7AA;
+color: #9A3412;
+border-radius: 8px;
+padding: 8px 11px;
+margin-top: 10px;
+font-size: 12px;
+font-weight: 500;
+line-height: 1.45;
+display: none;
+}
 
-        .grand-total-box {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            border-radius: var(--radius-md);
-            padding: 16px;
-            margin-top: 12px;
-        }
-        .grand-total-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13.5px;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-        }
-        .grand-total-amount {
-            font-size: 22px;
-            font-weight: 800;
-            color: #FDE68A;
-        }
-        .grand-total-sub {
-            font-size: 11.5px;
-            color: #CBD5E1;
-            margin-top: 4px;
-        }
+.btn-add-child {
+background: white;
+color: var(--primary);
+border: 1.5px dashed var(--primary-border);
+padding: 13px 16px;
+border-radius: var(--radius-md);
+font-family: inherit;
+font-weight: 700;
+font-size: 13.5px;
+cursor: pointer;
+width: 100%;
+transition: all 0.15s;
+}
+.btn-add-child:hover {
+background: var(--primary-soft);
+border-color: var(--primary);
+}
 
-        .monthly-summary-box {
-            background: var(--primary-soft);
-            border: 1px solid #CBE0DC;
-            color: var(--text-main);
-            border-radius: var(--radius-md);
-            padding: 13px 14px;
-            margin-top: 10px;
-            font-size: 12.5px;
-            line-height: 1.65;
-        }
+/* PANEL KANAN (RINGKASAN STICKY) */
+.preview-column {
+position: sticky;
+top: 20px;
+}
+.receipt-card { 
+background: var(--card-bg); 
+border: 1px solid var(--border); 
+border-radius: var(--radius-lg); 
+padding: 22px; 
+box-shadow: var(--shadow-md);
+}
+.receipt-title {
+margin: 0 0 16px 0;
+color: var(--primary);
+font-size: 16px;
+font-weight: 800;
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 1px solid #F1F5F9;
+padding-bottom: 12px;
+}
+.live-dot {
+font-size: 11px;
+background: var(--primary-soft);
+color: var(--primary);
+padding: 4px 10px;
+border-radius: 999px;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+}
+.live-dot::before {
+content: "";
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: #10B981;
+}
 
-        /* BUTANG TINDAKAN */
-        .action-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px;
-            margin-top: 16px;
-        }
-        .btn-action {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 11px 12px;
-            border-radius: 10px;
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 13px;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            text-align: center;
-            transition: all 0.15s ease;
-        }
-        .btn-whatsapp { background: #1F7A53; color: white; }
-        .btn-whatsapp:hover { background: #186242; }
-        .btn-print { background: #475569; color: white; }
-        .btn-print:hover { background: #334155; }
+.empty-receipt {
+background: #F8FAFC;
+padding: 28px 18px;
+border-radius: var(--radius-md);
+text-align: center;
+color: var(--text-muted);
+font-size: 13.5px;
+line-height: 1.55;
+border: 1px dashed #CBD5E1;
+}
 
-        .btn-reset {
-            background: transparent;
-            color: var(--text-muted);
-            border: 1px solid var(--border);
-            padding: 9px 12px;
-            border-radius: 9px;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 9px;
-            width: 100%;
-            transition: all 0.15s;
-        }
-        .btn-reset:hover { background: #F8FAFC; color: var(--text-main); }
+.breakdown-item-card {
+background: #FAFBFD;
+border: 1px solid var(--border);
+border-radius: var(--radius-md);
+padding: 14px;
+margin-bottom: 12px;
+font-size: 13px;
+}
+.breakdown-header {
+font-weight: 800;
+color: var(--primary);
+font-size: 13.5px;
+border-bottom: 1px solid var(--border);
+padding-bottom: 8px;
+margin-bottom: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+}
+.subj-count-pill {
+font-size: 11px;
+font-weight: 700;
+background: #DCECE9;
+color: var(--primary-dark);
+padding: 2px 9px;
+border-radius: 999px;
+white-space: nowrap;
+}
+.selected-subj-list {
+font-size: 12px;
+color: var(--text-secondary);
+background: white;
+border: 1px solid #EEF2F6;
+padding: 7px 10px;
+border-radius: 7px;
+margin-bottom: 10px;
+line-height: 1.5;
+}
+.calc-row {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 12px;
+padding: 6px 0;
+border-bottom: 1px dashed #E2E8F0;
+}
+.calc-row:last-of-type { border-bottom: none; }
+.calc-desc strong { font-weight: 600; color: var(--text-main); }
+.calc-formula { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+.calc-amount { font-weight: 700; color: var(--text-main); white-space: nowrap; font-size: 13.5px; }
+.subtotal-bar {
+background: var(--primary-soft);
+padding: 8px 12px;
+border-radius: 8px;
+margin-top: 8px;
+display: flex;
+justify-content: space-between;
+font-weight: 700;
+color: var(--primary);
+font-size: 13px;
+}
 
-        /* BAR TERAPUNG MOBILE */
-        .mobile-sticky-bar {
-            display: none;
-        }
-        @media (max-width: 880px) {
-            .mobile-sticky-bar {
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                background: var(--primary-dark);
-                color: white;
-                padding: 11px 16px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-                box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.16);
-                z-index: 99;
-            }
-            .mobile-bar-info small {
-                display: block;
-                font-size: 11px;
-                color: #CBD5E1;
-            }
-            .mobile-bar-info strong {
-                font-size: 17px;
-                color: #FDE68A;
-            }
-            .btn-jump-summary {
-                background: var(--accent);
-                color: white;
-                border: none;
-                padding: 9px 14px;
-                border-radius: 8px;
-                font-family: inherit;
-                font-weight: 700;
-                font-size: 12.5px;
-                cursor: pointer;
-                white-space: nowrap;
-            }
-        }
+.grand-total-box {
+background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+color: white;
+border-radius: var(--radius-md);
+padding: 16px;
+margin-top: 12px;
+}
+.grand-total-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 13.5px;
+font-weight: 700;
+letter-spacing: 0.02em;
+}
+.grand-total-amount {
+font-size: 22px;
+font-weight: 800;
+color: #FDE68A;
+}
+.grand-total-sub {
+font-size: 11.5px;
+color: #CBD5E1;
+margin-top: 4px;
+}
 
-        @media print {
-            body { background: white; padding: 0; }
-            .split-layout { display: block; }
-            .btn-add-child, .action-buttons, .btn-reset, .mobile-sticky-bar { display: none !important; }
-        }
-    </style>
+.monthly-summary-box {
+background: var(--primary-soft);
+border: 1px solid #CBE0DC;
+color: var(--text-main);
+border-radius: var(--radius-md);
+padding: 13px 14px;
+margin-top: 10px;
+font-size: 12.5px;
+line-height: 1.65;
+}
+
+/* BUTANG TINDAKAN */
+.action-buttons {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 9px;
+margin-top: 16px;
+}
+.btn-action {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 7px;
+padding: 11px 12px;
+border-radius: 10px;
+font-family: inherit;
+font-weight: 700;
+font-size: 13px;
+text-decoration: none;
+cursor: pointer;
+border: none;
+text-align: center;
+transition: all 0.15s ease;
+}
+.btn-copy { background: var(--primary); color: white; grid-column: span 2; }
+.btn-copy:hover { background: var(--primary-dark); }
+.btn-print { background: #475569; color: white; }
+.btn-print:hover { background: #334155; }
+.btn-reset-action { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+.btn-reset-action:hover { background: #FEE2E2; }
+
+/* BAR TERAPUNG MOBILE */
+.mobile-sticky-bar {
+display: none;
+}
+@media (max-width: 880px) {
+.mobile-sticky-bar {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: var(--primary-dark);
+color: white;
+padding: 11px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.16);
+z-index: 99;
+}
+.mobile-bar-info small {
+display: block;
+font-size: 11px;
+color: #CBD5E1;
+}
+.mobile-bar-info strong {
+font-size: 17px;
+color: #FDE68A;
+}
+.btn-jump-summary {
+background: var(--accent);
+color: white;
+border: none;
+padding: 9px 14px;
+border-radius: 8px;
+font-family: inherit;
+font-weight: 700;
+font-size: 12.5px;
+cursor: pointer;
+white-space: nowrap;
+}
+}
+
+@media print {
+body { background: white; padding: 0; }
+.split-layout { display: block; }
+.btn-add-child, .action-buttons, .mobile-sticky-bar { display: none !important; }
+}
+</style>
 </head>
 <body>
 
 <div class="page-wrapper">
-    <div class="top-bar">
-        <div class="brand-wrap">
-            <img src="https://lh3.googleusercontent.com/d/1caCtF5JvuPe1pDGZqtyHEMGn_lpxgLJ-" alt="Logo Pusat Tuisyen Teraju Didik" class="header-logo" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1caCtF5JvuPe1pDGZqtyHEMGn_lpxgLJ-&sz=w500';">
-            <div class="title-group">
-                <h1>Kalkulator Yuran PTTD</h1>
-                <p>Pilih tahap & tanda subjek untuk semak anggaran yuran serta-merta</p>
-            </div>
-        </div>
-        <span class="session-pill">Sesi Akademik 2027</span>
-    </div>
+<div class="top-bar">
+<div class="brand-wrap">
+<img src="https://lh3.googleusercontent.com/d/1caCtF5JvuPe1pDGZqtyHEMGn_lpxgLJ-" alt="Logo Pusat Tuisyen Teraju Didik" class="header-logo" onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1caCtF5JvuPe1pDGZqtyHEMGn_lpxgLJ-&sz=w500';">
+<div class="title-group">
+<h1>Kalkulator Yuran PTTD</h1>
+<p>Anggaran Yuran Permulaan & Bulanan (Pengkalan / Pasir Puteh)</p>
+</div>
+</div>
+<span class="session-pill">Sesi Akademik 2027</span>
+</div>
 
-    <div class="split-layout">
-        <!-- KOLUM KIRI: KAWALAN PILIHAN -->
-        <div class="controls-column">
-            <div id="childrenContainer"></div>
+<div class="split-layout">
+<!-- KOLUM KIRI: KAWALAN PILIHAN -->
+<div class="controls-column">
+<div id="childrenContainer"></div>
 
-            <div id="addChildWrapper">
-                <button type="button" class="btn-add-child" id="btnAddChild" onclick="addChildBlock()">
-                    + Tambah Kiraan Anak Kedua
-                </button>
-            </div>
-        </div>
+<div id="addChildWrapper">
+<button type="button" class="btn-add-child" id="btnAddChild" onclick="addChildBlock()">
++ Tambah Pelajar Kedua (Maksimum 5 Orang)
+</button>
+</div>
+</div>
 
-        <!-- KOLUM KANAN: PREVIEW KIRAAN LIVE -->
-        <div class="preview-column" id="summarySection">
-            <div class="receipt-card">
-                <h4 class="receipt-title">
-                    <span>Ringkasan & Pecahan Yuran</span>
-                    <span class="live-dot">Kiraan Automatik</span>
-                </h4>
+<!-- KOLUM KANAN: PREVIEW KIRAAN LIVE -->
+<div class="preview-column" id="summarySection">
+<div class="receipt-card">
+<h4 class="receipt-title">
+<span>Ringkasan & Pecahan Yuran</span>
+<span class="live-dot">Kiraan Automatik</span>
+</h4>
 
-                <div id="detailedBreakdownContainer">
-                    <div class="empty-receipt">
-                        Pilih <strong>Tahun / Tingkatan</strong> dan tanda <strong>Subjek</strong> di sebelah kiri untuk melihat pecahan yuran di sini.
-                    </div>
-                </div>
+<div id="detailedBreakdownContainer">
+<div class="empty-receipt">
+Pilih <strong>Tahun / Tingkatan</strong> dan tanda <strong>Subjek</strong> di sebelah kiri untuk melihat pecahan yuran di sini.
+</div>
+</div>
 
-                <div class="action-buttons">
-                    <a href="#" id="btnWhatsAppShare" target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp" onclick="return handleWhatsAppClick(event)">
-                        WhatsApp Kiraan
-                    </a>
-                    <button type="button" class="btn-action btn-print" onclick="window.print()">
-                        Cetak / PDF
-                    </button>
-                </div>
-
-                <button type="button" class="btn-reset" onclick="resetCalculator()">Kosongkan & Kira Semula</button>
-            </div>
-        </div>
-    </div>
+<div class="action-buttons">
+<button type="button" class="btn-action btn-copy" onclick="copyFeeSummary()">
+📋 Salin Ringkasan
+</button>
+<button type="button" class="btn-action btn-print" onclick="window.print()">
+🖨️ Cetak / PDF
+</button>
+<button type="button" class="btn-action btn-reset-action" onclick="resetCalculator()">
+🔄 Set Semula
+</button>
+</div>
+</div>
+</div>
+</div>
 </div>
 
 <!-- BAR RINGKASAN PANTAS (PAPARAN TELEFON PINTAR) -->
 <div class="mobile-sticky-bar" id="mobileStickyBar">
-    <div class="mobile-bar-info">
-        <small>Anggaran Permulaan</small>
-        <strong id="mobileTotalText">RM 0</strong>
-    </div>
-    <button type="button" class="btn-jump-summary" onclick="scrollToSummary()">
-        Lihat Pecahan ↓
-    </button>
+<div class="mobile-bar-info">
+<small>Anggaran Permulaan</small>
+<strong id="mobileTotalText">RM 0</strong>
+</div>
+<button type="button" class="btn-jump-summary" onclick="scrollToSummary()">
+Lihat Pecahan ↓
+</button>
 </div>
 
 <script>
-var WHATSAPP_NUMBERS = {
-    "Pengkalan": "60195702760",
-    "Pasir Puteh": "60199272760"
-};
-
 var activeChildCount = 0;
 var MAX_CHILDREN = 5;
 var ordinalWords = ["Pertama", "Kedua", "Ketiga", "Keempat", "Kelima"];
+var PRIMARY_GRADES = ["Tahun 3", "Tahun 4", "Tahun 5", "Tahun 6"];
+var LOWER_SEC_GRADES = ["Form 1", "Form 2", "Form 3"];
+var MEMBACA_CORE_SUBJECTS = ["Membaca BM", "Membaca BI"];
+var MEMBACA_FLEX_EXTRA_SUBJECTS = ["Matematik", "Sains", "Sejarah"];
+var TAHUN3_REGULAR_SUBJECTS = ["Bahasa Inggeris", "Matematik", "Kelas Asas Matematik"];
+var TAHUN3_FLEX_EXTRA_SUBJECTS = ["Bahasa Melayu", "Sains", "Sejarah"];
 
-var subjectsDataRegular = {
-    "Membaca": ["Membaca BM", "Membaca BI"],
-    "Tahun 3": ["Bahasa Inggeris", "Matematik", "Kelas Asas Matematik"],
-    "Tahun 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
-    "Tahun 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
-    "Tahun 6": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
-    "Form 1": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah"],
-    "Form 2": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi"],
-    "Form 3": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi"],
-    "Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
-    "Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"]
-};
+var ALL_COMBINED_SUBJECTS = [
+"Membaca BM", "Membaca BI",
+"Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi",
+"Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun",
+"Lain-lain (Nyatakan Subjek)"
+];
 
-var subjectsDataFull = {
-    "Membaca": ["Membaca BM", "Membaca BI"],
-    "Tahun 3": ["Bahasa Inggeris", "Matematik", "Bahasa Melayu", "Sains", "Sejarah", "Kelas Asas Matematik"],
-    "Tahun 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
-    "Tahun 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
-    "Tahun 6": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
-    "Form 1": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah"],
-    "Form 2": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi"],
-    "Form 3": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi"],
-    "Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
-    "Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"]
-};
+var isOldStudentMap = {};
+var plainTextFeeSummary = "";
 
 function getOrdinal(index) {
-    return ordinalWords[index - 1] || ("Ke-" + index);
+return ordinalWords[index - 1] || ("Ke-" + index);
+}
+
+function sanitizeSubjKey(subj) {
+return subj.replace(/[^a-zA-Z0-9]/g, '_');
+}
+
+function getShortModeLabel(mode) {
+if (mode === "SmallGroup") return "Kump. Kecil";
+if (mode === "Personal") return "Personal";
+return "Biasa";
+}
+
+function escapeHTML(str) {
+return String(str)
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
 }
 
 function getGradeDisplayName(code) {
-    var map = {
-        "Membaca": "Kelas Membaca (BM & BI)",
-        "Form 1": "Tingkatan 1",
-        "Form 2": "Tingkatan 2",
-        "Form 3": "Tingkatan 3",
-        "Form 4": "Tingkatan 4 (SPM)",
-        "Form 5": "Tingkatan 5 (SPM)"
-    };
-    return map[code] || code;
+var map = {
+"Membaca": "Kelas Membaca (BM & BI)",
+"Form 1": "Tingkatan 1",
+"Form 2": "Tingkatan 2",
+"Form 3": "Tingkatan 3",
+"Form 4": "Tingkatan 4 (SPM)",
+"Form 5": "Tingkatan 5 (SPM)"
+};
+return map[code] || code;
+}
+
+var subjectsDataRegular = {
+"Membaca": ["Membaca BM", "Membaca BI"],
+"Tahun 3": ["Bahasa Inggeris", "Matematik", "Kelas Asas Matematik"],
+"Tahun 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
+"Tahun 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
+"Tahun 6": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
+"Form 1": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Intensif Algebra"],
+"Form 2": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
+"Form 3": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
+"Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
+"Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"]
+};
+
+var subjectsDataFull = {
+"Membaca": ["Membaca BM", "Membaca BI", "Matematik", "Sains", "Sejarah"],
+"Tahun 3": ["Bahasa Inggeris", "Matematik", "Bahasa Melayu", "Sains", "Sejarah", "Kelas Asas Matematik"],
+"Tahun 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
+"Tahun 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
+"Tahun 6": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Asas Matematik"],
+"Form 1": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Kelas Intensif Algebra"],
+"Form 2": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
+"Form 3": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Geografi", "Kelas Intensif Algebra"],
+"Form 4": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
+"Form 5": ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah", "Matematik Tambahan", "Fizik", "Kimia", "Biologi", "Perniagaan", "Prinsip Akaun"],
+"Lain-lain": ALL_COMBINED_SUBJECTS
+};
+
+function getMaterialRateForSubject(grade, subjek) {
+if ((grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") &&
+(subjek === "Matematik" || subjek === "Matematik Tambahan" || subjek === "Fizik")) {
+return 50;
+}
+return 35;
+}
+
+function updateClassFormatDropdownOptions(index) {
+var gradeEl = document.getElementById('grade2027_' + index);
+var formatEl = document.getElementById('classFormat_' + index);
+var formatGroupEl = document.getElementById('classFormatGroup_' + index);
+if (!gradeEl || !formatEl) return;
+
+var grade = gradeEl.value;
+var prevVal = formatEl.value;
+
+if (grade === "Lain-lain") {
+if (formatGroupEl) formatGroupEl.style.display = "none";
+formatEl.innerHTML = '<option value="Flexible">Kelas Fleksibel (Kumpulan Kecil / Personal)</option>';
+formatEl.value = "Flexible";
+return;
+}
+
+if (formatGroupEl) formatGroupEl.style.display = "block";
+
+if (grade === "Membaca") {
+formatEl.innerHTML =
+'<option value="Regular">Kelas Biasa (Max 20–25 org)</option>' +
+'<option value="Flexible">Kelas Fleksibel (Membaca Biasa + Subjek Tambahan Kump. Kecil/Personal)</option>';
+formatEl.value = (prevVal === "Flexible") ? "Flexible" : "Regular";
+} else {
+formatEl.innerHTML =
+'<option value="Regular">Kelas Biasa (Max 20–25 org)</option>' +
+'<option value="SmallGroup">Kumpulan Kecil (2–4 org)</option>' +
+'<option value="Personal">Personal (1-to-1)</option>' +
+'<option value="Flexible">Kelas Fleksibel (Gabung Saiz Kelas per Subjek)</option>';
+if (["Regular", "SmallGroup", "Personal", "Flexible"].includes(prevVal)) {
+formatEl.value = prevVal;
+} else {
+formatEl.value = "Regular";
+}
+}
+}
+
+function getSelectedDec26Subjects(index) {
+var gradeEl = document.getElementById('grade2027_' + index);
+var grade = gradeEl ? gradeEl.value : "";
+if (!PRIMARY_GRADES.includes(grade) && !LOWER_SEC_GRADES.includes(grade)) return [];
+return Array.from(document.querySelectorAll('.dec26-item-' + index + ':checked')).map(function(cb) {
+return cb.value;
+});
+}
+
+function getSelectedSubjectsWithFormat(index) {
+var gradeEl = document.getElementById('grade2027_' + index);
+var grade = gradeEl ? gradeEl.value : "";
+var formatEl = document.getElementById('classFormat_' + index);
+var format = (grade === "Lain-lain") ? "Flexible" : (formatEl ? formatEl.value : "Regular");
+var checkedCbs = Array.from(document.querySelectorAll('.subj-item-' + index + ':checked'));
+return checkedCbs.map(function(cb) {
+var subjName = cb.value;
+var resolvedName = subjName;
+if (subjName === "Lain-lain (Nyatakan Subjek)") {
+var customInput = document.getElementById('customSubjName_' + index);
+var customTxt = customInput ? customInput.value.trim() : "";
+resolvedName = customTxt ? ("Lain-lain: " + customTxt) : "Lain-lain (Subjek Khas)";
+}
+
+var mode = format;
+if (format === "Flexible") {
+if (grade === "Membaca" && MEMBACA_CORE_SUBJECTS.includes(subjName)) {
+mode = "Regular";
+} else {
+var modeSel = document.getElementById('subjMode_' + index + '_' + sanitizeSubjKey(subjName));
+var defaultFlexMode = (grade === "Membaca" || grade === "Lain-lain" || (grade === "Tahun 3" && TAHUN3_FLEX_EXTRA_SUBJECTS.includes(subjName)))
+? "SmallGroup"
+: "Regular";
+mode = modeSel ? modeSel.value : defaultFlexMode;
+}
+}
+return {
+rawName: subjName,
+name: resolvedName,
+mode: mode,
+display: (format === "Flexible") ? (resolvedName + " (" + getShortModeLabel(mode) + ")") : resolvedName
+};
+});
 }
 
 function addChildBlock(skipScroll) {
-    if (activeChildCount >= MAX_CHILDREN) return;
-    activeChildCount++;
-    var i = activeChildCount;
-    var ord = getOrdinal(i);
+if (activeChildCount >= MAX_CHILDREN) return;
+activeChildCount++;
+var i = activeChildCount;
+var ord = getOrdinal(i);
 
-    var container = document.getElementById('childrenContainer');
-    var card = document.createElement('div');
-    card.className = 'child-card-block';
-    card.id = 'childCard_' + i;
+isOldStudentMap[i] = false;
 
-    card.innerHTML = `
-        <div class="child-card-header">
-            <div class="child-title-wrap">
-                <span class="child-num-circle">${i}</span>
-                <span class="child-badge-text">Anak ${ord}</span>
-            </div>
-            ${i > 1 ? `<button type="button" id="btnRemove_${i}" class="btn-remove-child" onclick="removeLastChild(${i})">Padam</button>` : ''}
-        </div>
+var container = document.getElementById('childrenContainer');
+var card = document.createElement('div');
+card.className = 'child-card-block';
+card.id = 'childCard_' + i;
 
-        <div class="form-section">
-            <span class="step-label">1. Status Pelajar</span>
-            <div class="pill-row">
-                <label class="radio-card active" id="lblBaru_${i}">
-                    <input type="radio" name="studentStatus_${i}" id="radioBaru_${i}" value="BARU" checked onclick="toggleChildStatus(${i}, 'BARU')">
-                    <span class="radio-dot"></span>
-                    <span class="radio-info">
-                        <strong>Pelajar Baharu</strong>
-                        <small>Yuran Daftar RM 25</small>
-                    </span>
-                </label>
-                <label class="radio-card" id="lblLama_${i}">
-                    <input type="radio" name="studentStatus_${i}" id="radioLama_${i}" value="LAMA" onclick="toggleChildStatus(${i}, 'LAMA')">
-                    <span class="radio-dot"></span>
-                    <span class="radio-info">
-                        <strong>Pelajar Lama PTTD</strong>
-                        <small>Yuran Daftar RM 0</small>
-                    </span>
-                </label>
-            </div>
-        </div>
+card.innerHTML = `
+<div class="child-card-header">
+<div class="child-title-wrap">
+<span class="child-num-circle">${i}</span>
+<span class="child-badge-text">Pelajar ${ord}</span>
+</div>
+${i > 1 ? `<button type="button" id="btnRemove_${i}" class="btn-remove-child" onclick="removeLastChild(${i})">Padam</button>` : ''}
+</div>
 
-        <div class="form-section grid-2">
-            <div>
-                <span class="step-label">2. Tahun / Tingkatan</span>
-                <div class="select-wrap">
-                    <select id="grade2027_${i}" onchange="loadSubjectsForChild(${i})">
-                        <option value="">-- Pilih Tahap --</option>
-                        <option value="Membaca">Kelas Membaca (BM & BI)</option>
-                        <option value="Tahun 3">Tahun 3</option>
-                        <option value="Tahun 4">Tahun 4</option>
-                        <option value="Tahun 5">Tahun 5</option>
-                        <option value="Tahun 6">Tahun 6</option>
-                        <option value="Form 1">Tingkatan 1</option>
-                        <option value="Form 2">Tingkatan 2</option>
-                        <option value="Form 3">Tingkatan 3</option>
-                        <option value="Form 4">Tingkatan 4 (SPM)</option>
-                        <option value="Form 5">Tingkatan 5 (SPM)</option>
-                    </select>
-                </div>
-            </div>
+<div class="form-section">
+<span class="step-label">1. Status Pelajar</span>
+<div class="pill-row">
+<label class="radio-card active" id="lblBaru_${i}">
+<input type="radio" name="studentStatus_${i}" id="radioBaru_${i}" value="BARU" checked onclick="toggleChildStatus(${i}, 'BARU')">
+<span class="radio-dot"></span>
+<span class="radio-info">
+<strong>Pelajar Baharu</strong>
+<small>Daftar RM 25 (RM 20 Cuti Dis)</small>
+</span>
+</label>
+<label class="radio-card" id="lblLama_${i}">
+<input type="radio" name="studentStatus_${i}" id="radioLama_${i}" value="LAMA" onclick="toggleChildStatus(${i}, 'LAMA')">
+<span class="radio-dot"></span>
+<span class="radio-info">
+<strong>Pelajar Lama PTTD</strong>
+<small>Yuran Daftar RM 0</small>
+</span>
+</label>
+</div>
+</div>
 
-            <div>
-                <span class="step-label">3. Saiz Kelas</span>
-                <div class="select-wrap">
-                    <select id="classFormat_${i}" onchange="loadSubjectsForChild(${i})">
-                        <option value="Regular">Kelas Biasa (20–25 org)</option>
-                        <option value="SmallGroup">Kumpulan Kecil (2–4 org)</option>
-                        <option value="Personal">Personal (1-to-1)</option>
-                    </select>
-                </div>
-            </div>
-        </div>
+<div class="form-section">
+<span class="step-label">2. Tahun / Tingkatan (2027) *</span>
+<div class="select-wrap">
+<select id="grade2027_${i}" onchange="onChildGradeChange(${i})">
+<option value="">-- Pilih Tahap --</option>
+<option value="Membaca">Kelas Membaca (BM & BI)</option>
+<option value="Tahun 3">Tahun 3</option>
+<option value="Tahun 4">Tahun 4</option>
+<option value="Tahun 5">Tahun 5</option>
+<option value="Tahun 6">Tahun 6</option>
+<option value="Form 1">Tingkatan 1</option>
+<option value="Form 2">Tingkatan 2</option>
+<option value="Form 3">Tingkatan 3</option>
+<option value="Form 4">Tingkatan 4 (SPM)</option>
+<option value="Form 5">Tingkatan 5 (SPM)</option>
+<option value="Lain-lain">Lain-lain (SPM Ulangan / 3M / Ting. 6 / IGCSE)</option>
+</select>
+</div>
+</div>
 
-        <div class="form-section" id="packageChoiceSection_${i}" style="display:none;">
-            <span class="step-label">4. Pilihan Pakej atau Pilih Sendiri</span>
-            <div class="select-wrap">
-                <select id="packageSelect_${i}" onchange="handleChildPackageChange(${i})"></select>
-            </div>
-        </div>
+<div class="form-section" id="classFormatGroup_${i}">
+<span class="step-label">3. Saiz Kelas *</span>
+<div class="select-wrap">
+<select id="classFormat_${i}" onchange="loadSubjectsForChild(${i})">
+<option value="Regular">Kelas Biasa (Max 20–25 org)</option>
+<option value="SmallGroup">Kumpulan Kecil (2–4 org)</option>
+<option value="Personal">Personal (1-to-1)</option>
+<option value="Flexible">Kelas Fleksibel (Gabung Saiz Kelas per Subjek)</option>
+</select>
+</div>
+</div>
 
-        <div class="form-section">
-            <span class="step-label">
-                <span>Pilih Subjek</span>
-                <span id="subjSelectedBadge_${i}" style="font-weight:600; color:var(--primary);"></span>
-            </span>
-            <div class="subject-box">
-                <div id="subjectListContainer_${i}" class="subject-grid">
-                    <div class="empty-subj-hint">Sila pilih Tahun / Tingkatan terlebih dahulu.</div>
-                </div>
-                <div id="asasMathNotice_${i}" class="asas-math-notice">
-                    Kelas Asas Matematik terhad kepada 10 pelajar setiap sesi.
-                </div>
-            </div>
-        </div>
-    `;
+<!-- RUANGAN KHAS UNTUK KATEGORI LAIN-LAIN -->
+<div class="lain-lain-box" id="lainLainBox_${i}">
+<div class="lain-lain-title">📝 Maklumat Program / Kelas Khas (Kumpulan Kecil & Personal Sahaja)</div>
+<div class="grid-2">
+<div>
+<span class="step-label">Tahap / Program (Pilihan)</span>
+<input type="text" id="lainLainLevel_${i}" placeholder="Contoh: SPM Ulangan / 3M / IGCSE" oninput="calculateTotalFees()">
+</div>
+<div>
+<span class="step-label">Tempoh Kelas (Pilihan)</span>
+<input type="text" id="lainLainDuration_${i}" placeholder="Contoh: Januari - April 2027" oninput="calculateTotalFees()">
+</div>
+</div>
+<div class="lain-lain-note">
+Kadar bulanan: <strong>Kumpulan Kecil (RM 140 / subjek)</strong> | <strong>Personal 1-to-1 (RM 240 / subjek)</strong>.
+</div>
+</div>
 
-    container.appendChild(card);
-    updateRemoveButtons();
-    updateAddButtonState();
-    calculateTotalFees();
+<!-- PROGRAM CUTI SEKOLAH DISEMBER 2026 -->
+<div class="dec26-holiday-box" id="dec26HolidayBox_${i}">
+<div class="dec26-holiday-title" id="dec26HolidayTitle_${i}">📅 Program Cuti Sekolah Disember 2026 (Pilihan)</div>
+<div class="dec26-holiday-sub" id="dec26HolidaySub_${i}"></div>
+<div class="subject-grid" id="dec26HolidayGrid_${i}"></div>
+</div>
 
-    if (i > 1 && !skipScroll) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+<div class="form-section" id="packageChoiceSection_${i}" style="display:none;">
+<span class="step-label">Pilihan Pakej / Mod Subjek *</span>
+<div class="select-wrap">
+<select id="packageSelect_${i}" onchange="handleChildPackageChange(${i})"></select>
+</div>
+</div>
+
+<div class="form-section">
+<span class="step-label">
+<span id="subjectBoxHeader_${i}">Pilih Subjek Pelajar ${ord}</span>
+<span id="subjSelectedBadge_${i}" style="font-weight:700; color:var(--primary);"></span>
+</span>
+<div class="subject-box">
+<div id="subjectListContainer_${i}" class="subject-grid">
+<div class="empty-subj-hint">Sila pilih Tahun / Tingkatan terlebih dahulu.</div>
+</div>
+<div id="customSubjInputWrap_${i}" style="display:none; margin-top:10px;">
+<span class="step-label" style="color:var(--primary);">Nyatakan Nama Subjek Lain-lain</span>
+<input type="text" id="customSubjName_${i}" placeholder="Contoh: Economics (IGCSE) / Pengajian Am (STPM)" oninput="calculateTotalFees()">
+</div>
+<div id="asasMathNotice_${i}" class="asas-math-notice"></div>
+</div>
+</div>
+`;
+
+container.appendChild(card);
+updateRemoveButtons();
+updateAddButtonState();
+calculateTotalFees();
+
+if (i > 1 && !skipScroll) {
+card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 }
 
 function removeLastChild(index) {
-    if (index !== activeChildCount || index <= 1) return;
-    var card = document.getElementById('childCard_' + index);
-    if (card) card.remove();
-    activeChildCount--;
-    updateRemoveButtons();
-    updateAddButtonState();
-    calculateTotalFees();
+if (index !== activeChildCount || index <= 1) return;
+var card = document.getElementById('childCard_' + index);
+if (card) card.remove();
+delete isOldStudentMap[index];
+activeChildCount--;
+updateRemoveButtons();
+updateAddButtonState();
+calculateTotalFees();
 }
 
 function updateRemoveButtons() {
-    for (var i = 2; i <= MAX_CHILDREN; i++) {
-        var btn = document.getElementById('btnRemove_' + i);
-        if (btn) {
-            btn.style.display = (i === activeChildCount) ? 'inline-block' : 'none';
-        }
-    }
+for (var i = 2; i <= MAX_CHILDREN; i++) {
+var btn = document.getElementById('btnRemove_' + i);
+if (btn) {
+btn.style.display = (i === activeChildCount) ? 'inline-block' : 'none';
+}
+}
 }
 
 function updateAddButtonState() {
-    var wrapper = document.getElementById('addChildWrapper');
-    var btn = document.getElementById('btnAddChild');
-    if (activeChildCount >= MAX_CHILDREN) {
-        wrapper.style.display = 'none';
-    } else {
-        wrapper.style.display = 'block';
-        btn.innerText = '+ Tambah Kiraan Anak ' + getOrdinal(activeChildCount + 1);
-    }
+var wrapper = document.getElementById('addChildWrapper');
+var btn = document.getElementById('btnAddChild');
+if (activeChildCount >= MAX_CHILDREN) {
+wrapper.style.display = 'none';
+} else {
+wrapper.style.display = 'block';
+btn.innerText = '+ Tambah Pelajar ' + getOrdinal(activeChildCount + 1) + ' (Maksimum 5 Orang)';
+}
 }
 
 function toggleChildStatus(index, type) {
-    document.getElementById('lblBaru_' + index).classList.toggle('active', type === 'BARU');
-    document.getElementById('lblLama_' + index).classList.toggle('active', type === 'LAMA');
-    calculateTotalFees();
-}
-
-function getMaterialRateForSubject(grade, subjek) {
-    if ((grade === "Form 4" || grade === "Form 5") &&
-        (subjek === "Matematik" || subjek === "Matematik Tambahan" || subjek === "Fizik")) {
-        return 50;
-    }
-    return 35;
-}
-
-function loadSubjectsForChild(index) {
-    var grade = document.getElementById('grade2027_' + index).value;
-    var format = document.getElementById('classFormat_' + index).value;
-    var container = document.getElementById('subjectListContainer_' + index);
-    var pkgSec = document.getElementById('packageChoiceSection_' + index);
-    var pkgSelect = document.getElementById('packageSelect_' + index);
-    
-    container.innerHTML = "";
-    pkgSelect.innerHTML = "";
-    
-    var list = (format === "Regular") ? (subjectsDataRegular[grade] || []) : (subjectsDataFull[grade] || []);
-
-    if (grade && format === "Regular") {
-        pkgSec.style.display = "block";
-        if (grade === "Form 4" || grade === "Form 5") {
-            pkgSelect.innerHTML = '<option value="Custom">Pilih Subjek Sendiri (Tick Box)</option>' +
-                                 '<option value="PakejA">Pakej A — 5 Subjek Teras (RM 190/bln)</option>' +
-                                 '<option value="PakejB">Pakej B — 5 Subjek Sains Tulen (RM 220/bln)</option>' +
-                                 '<option value="PakejA_Plus">Pakej A + Tambahan Subjek</option>' +
-                                 '<option value="PakejB_Plus">Pakej B + Tambahan Subjek</option>';
-        } else if (grade === "Tahun 4" || grade === "Tahun 5" || grade === "Tahun 6") {
-            pkgSelect.innerHTML = '<option value="Custom">Pilih Subjek Sendiri (Tick Box)</option>' +
-                                 '<option value="PakejAll">Pakej Penuh — 5 Subjek (RM 180/bln)</option>' +
-                                 '<option value="PakejAll_AsasMath">Pakej Penuh + Kelas Asas Matematik (RM 230/bln)</option>';
-        } else if (grade === "Tahun 3") {
-            pkgSelect.innerHTML = '<option value="Custom">Pilih Subjek Sendiri (Tick Box)</option>' +
-                                 '<option value="PakejAll">Pakej 2 Subjek — BI & Matematik (RM 90/bln)</option>';
-        } else if (grade === "Membaca") {
-            pkgSelect.innerHTML = '<option value="Custom">Pilih Subjek Sendiri (Tick Box)</option>' +
-                                 '<option value="PakejAll">Pakej 2 Subjek — BM & BI (RM 180/bln)</option>';
-        } else if (grade === "Form 1") {
-            pkgSelect.innerHTML = '<option value="Custom">Pilih Subjek Sendiri (Tick Box)</option>' +
-                                 '<option value="PakejAll">Pakej Penuh — 5 Subjek (RM 180/bln)</option>';
-        } else {
-            pkgSelect.innerHTML = '<option value="Custom">Pilih Subjek Sendiri (Tick Box)</option>' +
-                                 '<option value="PakejAll">Pakej Penuh — 6 Subjek (RM 200/bln)</option>';
-        }
-    } else {
-        pkgSec.style.display = "none";
-    }
-
-    if (list.length === 0) {
-        container.innerHTML = '<div class="empty-subj-hint">Sila pilih Tahun / Tingkatan terlebih dahulu.</div>';
-    } else {
-        list.forEach(function(subjek) {
-            var matRate = getMaterialRateForSubject(grade, subjek);
-            var label = document.createElement('label');
-            label.className = 'subj-checkbox-card';
-            label.innerHTML =
-                '<span class="subj-left">' +
-                    '<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ')">' +
-                    '<span class="custom-check"></span>' +
-                    '<span>' + subjek + '</span>' +
-                '</span>' +
-                '<span class="mat-tag">Bahan RM' + matRate + '</span>';
-            container.appendChild(label);
-        });
-    }
-
-    if (grade && format === "Regular") {
-        handleChildPackageChange(index);
-    } else {
-        syncCheckboxCardStyles(index);
-        updateAsasMathNotice(index);
-        calculateTotalFees();
-    }
-}
-
-function onSubjectCheckboxToggle(index) {
-    syncCheckboxCardStyles(index);
-    updateAsasMathNotice(index);
-    calculateTotalFees();
-}
-
-function syncCheckboxCardStyles(index) {
-    var checkedCount = 0;
-    document.querySelectorAll('.subj-item-' + index).forEach(function(cb) {
-        if (cb.checked) checkedCount++;
-        var card = cb.closest('.subj-checkbox-card');
-        if (!card) return;
-        card.classList.toggle('checked', cb.checked);
-        card.classList.toggle('disabled-card', cb.disabled);
-    });
-    var badge = document.getElementById('subjSelectedBadge_' + index);
-    if (badge) {
-        badge.textContent = checkedCount > 0 ? (checkedCount + " dipilih") : "";
-    }
-}
-
-function handleChildPackageChange(index) {
-    var grade = document.getElementById('grade2027_' + index).value;
-    var pkg = document.getElementById('packageSelect_' + index).value;
-    var checkboxes = document.querySelectorAll('.subj-item-' + index);
-    
-    var pakejA = ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah"];
-    var pakejB = ["Matematik", "Matematik Tambahan", "Fizik", "Kimia", "Biologi"];
-    
-    checkboxes.forEach(function(cb) {
-        if (grade === "Form 4" || grade === "Form 5") {
-            if (pkg === "PakejA") {
-                cb.checked = pakejA.includes(cb.value);
-                cb.disabled = true;
-            } else if (pkg === "PakejB") {
-                cb.checked = pakejB.includes(cb.value);
-                cb.disabled = true;
-            } else if (pkg === "PakejA_Plus") {
-                if (pakejA.includes(cb.value)) {
-                    cb.checked = true;
-                    cb.disabled = true;
-                } else {
-                    cb.checked = false;
-                    cb.disabled = false;
-                }
-            } else if (pkg === "PakejB_Plus") {
-                if (pakejB.includes(cb.value)) {
-                    cb.checked = true;
-                    cb.disabled = true;
-                } else {
-                    cb.checked = false;
-                    cb.disabled = false;
-                }
-            } else {
-                cb.disabled = false;
-            }
-        } else {
-            if (pkg === "PakejAll") {
-                cb.checked = (cb.value !== "Kelas Asas Matematik");
-                cb.disabled = true;
-            } else if (pkg === "PakejAll_AsasMath") {
-                cb.checked = true;
-                cb.disabled = true;
-            } else {
-                cb.disabled = false;
-            }
-        }
-    });
-    syncCheckboxCardStyles(index);
-    updateAsasMathNotice(index);
-    calculateTotalFees();
+document.getElementById('lblBaru_' + index).classList.toggle('active', type === 'BARU');
+document.getElementById('lblLama_' + index).classList.toggle('active', type === 'LAMA');
+isOldStudentMap[index] = (type === 'LAMA');
+calculateTotalFees();
 }
 
 function updateAsasMathNotice(index) {
-    var noticeEl = document.getElementById('asasMathNotice_' + index);
-    if (!noticeEl) return;
-    var checkedSubjs = Array.from(document.querySelectorAll('.subj-item-' + index + ':checked')).map(function(cb) {
-        return cb.value;
-    });
-    noticeEl.style.display = checkedSubjs.includes("Kelas Asas Matematik") ? "block" : "none";
+var noticeEl = document.getElementById('asasMathNotice_' + index);
+if (!noticeEl) return;
+var checkedSubjs = Array.from(document.querySelectorAll('.subj-item-' + index + ':checked')).map(function(cb) {
+return cb.value;
+});
+var msgs = [];
+if (checkedSubjs.includes("Kelas Asas Matematik")) {
+msgs.push("ℹ️ Kelas Asas Matematik terhad kepada 10 pelajar setiap sesi. Yuran bahan tambahan RM 30 (jika sambung dari Dis 2026) atau RM 35 (permulaan baharu).");
+}
+if (checkedSubjs.includes("Kelas Intensif Algebra")) {
+msgs.push("ℹ️ Sambungan Kelas Intensif Algebra (Jan–Okt 2027): Yuran bahan tambahan RM 30 (jika sambung dari Dis 2026) atau RM 35 (permulaan baharu). Yuran bulanan RM 100 (solo) atau +RM 80 jika diambil bersama subjek biasa lain.");
+}
+if (msgs.length > 0) {
+noticeEl.innerHTML = msgs.join("<br>");
+noticeEl.style.display = "block";
+} else {
+noticeEl.style.display = "none";
+}
 }
 
-function computeMonthlyFeeWithExplanation(grade, format, pkgVal, selectedSubjectNames) {
-    var count = selectedSubjectNames.length;
-    if (count === 0) return { amount: 0, explanation: "" };
+function syncCheckboxCardStyles(index) {
+var checkedCount = 0;
+document.querySelectorAll('.subj-item-' + index).forEach(function(cb) {
+if (cb.checked) checkedCount++;
+var card = cb.closest('.subj-checkbox-card');
+if (card) {
+card.classList.toggle('checked', cb.checked);
+card.classList.toggle('disabled-card', cb.disabled);
+}
+var flexRow = cb.closest('.flex-subject-row');
+if (flexRow) {
+flexRow.classList.toggle('checked', cb.checked);
+}
+});
 
-    if (format === "SmallGroup") {
-        return {
-            amount: count * 140,
-            explanation: "Kelas Kumpulan Kecil: " + count + " subjek × RM 140"
-        };
-    }
-    if (format === "Personal") {
-        var rate = (grade === "Form 4" || grade === "Form 5") ? 240 : 200;
-        return {
-            amount: count * rate,
-            explanation: "Kelas Personal (1-to-1): " + count + " subjek × RM " + rate
-        };
-    }
+document.querySelectorAll('.dec26-item-' + index).forEach(function(cb) {
+if (cb.checked) checkedCount++;
+var card = cb.closest('.subj-checkbox-card');
+if (card) {
+card.classList.toggle('checked', cb.checked);
+}
+});
 
-    if (grade === "Membaca") {
-        if (count === 2 || pkgVal === "PakejAll") {
-            return { amount: 180, explanation: "Harga Pakej Kelas Membaca (BM & BI)" };
-        }
-        return { amount: 100, explanation: "Kadar 1 subjek Kelas Membaca" };
-    }
-
-    if (grade === "Tahun 3" || grade === "Tahun 4" || grade === "Tahun 5" || grade === "Tahun 6") {
-        var hasAsasMath = selectedSubjectNames.includes("Kelas Asas Matematik");
-        var normalCount = hasAsasMath ? (count - 1) : count;
-
-        if (hasAsasMath) {
-            if (normalCount === 0) return { amount: 100, explanation: "Kadar khas Kelas Asas Matematik sahaja" };
-            if (normalCount === 1) return { amount: 135, explanation: "Kelas Asas Matematik + 1 subjek biasa" };
-            if (normalCount === 2) return { amount: 165, explanation: "Kelas Asas Matematik + 2 subjek biasa" };
-            if (normalCount === 3) return { amount: 200, explanation: "Kelas Asas Matematik + 3 subjek biasa" };
-            return { amount: 230, explanation: "Pakej Penuh (RM 180) + Kelas Asas Matematik (+RM 50)" };
-        }
-
-        if (grade === "Tahun 3") {
-            if (normalCount >= 2) return { amount: 90, explanation: "Harga Pakej Tahun 3 (2 subjek)" };
-            return { amount: 60, explanation: "Kadar 1 subjek Tahun 3" };
-        }
-        if (normalCount === 1) return { amount: 60, explanation: "Kadar 1 subjek sahaja (RM 60)" };
-        if (normalCount >= 4) return { amount: 180, explanation: "Harga Pakej Penuh (" + normalCount + " subjek = RM 180)" };
-        return { amount: normalCount * 45, explanation: normalCount + " subjek × RM 45" };
-    }
-
-    if (grade === "Form 1") {
-        if (count === 1) return { amount: 60, explanation: "Kadar 1 subjek sahaja (RM 60)" };
-        if (count >= 4) return { amount: 180, explanation: "Harga Pakej Penuh Tingkatan 1 (" + count + " subjek)" };
-        return { amount: count * 45, explanation: count + " subjek × RM 45" };
-    }
-
-    if (grade === "Form 2" || grade === "Form 3") {
-        if (count === 1) return { amount: 60, explanation: "Kadar 1 subjek sahaja (RM 60)" };
-        if (count >= 5) return { amount: 200, explanation: "Harga Pakej Penuh (" + count + " subjek)" };
-        return { amount: count * 45, explanation: count + " subjek × RM 45" };
-    }
-
-    if (grade === "Form 4" || grade === "Form 5") {
-        var hasAddMath = selectedSubjectNames.includes("Matematik Tambahan");
-
-        if (count === 1) {
-            return hasAddMath
-                ? { amount: 80, explanation: "Kadar 1 subjek Matematik Tambahan sahaja" }
-                : { amount: 60, explanation: "Kadar 1 subjek biasa sahaja" };
-        }
-
-        if (count < 5) {
-            if (hasAddMath) {
-                var nonAddMathCount = count - 1;
-                return {
-                    amount: (nonAddMathCount * 45) + 70,
-                    explanation: nonAddMathCount + " subjek × RM 45 + Matematik Tambahan (RM 70)"
-                };
-            }
-            return { amount: count * 45, explanation: count + " subjek × RM 45" };
-        }
-
-        if (count === 5) {
-            return hasAddMath
-                ? { amount: 220, explanation: "Harga Pakej B / 5 Subjek (termasuk Matematik Tambahan)" }
-                : { amount: 190, explanation: "Harga Pakej A / 5 Subjek Teras" };
-        }
-
-        var extraSubjects = count - 5;
-        if (hasAddMath) {
-            var otherExtra = extraSubjects - 1;
-            var desc = otherExtra > 0
-                ? ("Pakej 5 Subjek (RM 190) + Add Math (RM 70) + " + otherExtra + " subjek tambahan × RM 45")
-                : "Pakej 5 Subjek Teras (RM 190) + Tambahan Add Math (RM 70)";
-            return {
-                amount: 190 + 70 + (otherExtra * 45),
-                explanation: desc
-            };
-        }
-        return {
-            amount: 190 + (extraSubjects * 45),
-            explanation: "Pakej 5 Subjek (RM 190) + " + extraSubjects + " subjek tambahan × RM 45"
-        };
-    }
-
-    return { amount: (count === 1) ? 60 : count * 45, explanation: count + " subjek" };
+var badge = document.getElementById('subjSelectedBadge_' + index);
+if (badge) {
+badge.textContent = checkedCount > 0 ? (checkedCount + " dipilih") : "";
+}
 }
 
-var plainTextSummaryForWA = "";
+function onDec26CheckboxToggle(index) {
+var dec26Subjs = getSelectedDec26Subjects(index);
+var pkgSelect = document.getElementById('packageSelect_' + index);
+var format = document.getElementById('classFormat_' + index).value;
 
-function buildWhatsAppUrl(summaryText) {
-    var targetPhone = WHATSAPP_NUMBERS["Pengkalan"];
-    var msg = "Assalamualaikum / Salam Sejahtera Admin PTTD,\n\n" +
-              "Saya telah membuat semakan anggaran yuran Sesi 2027 melalui Kalkulator PTTD:\n\n" +
-              summaryText + "\n\n" +
-              "Boleh saya dapatkan jadual kelas bagi subjek di atas? Terima kasih.";
-    return "https://wa.me/" + targetPhone + "?text=" + encodeURIComponent(msg);
+if (dec26Subjs.length > 0 && pkgSelect && format === "Regular") {
+var anyManualS27 = Array.from(document.querySelectorAll('.subj-item-' + index)).some(function(cb) {
+return !cb.disabled && cb.checked;
+});
+if (!anyManualS27 && pkgSelect.value !== "Custom") {
+pkgSelect.value = "Custom";
+handleChildPackageChange(index);
+return;
+}
+}
+syncCheckboxCardStyles(index);
+calculateTotalFees();
+}
+
+function onSubjectCheckboxToggle(index, cbEl) {
+var grade = document.getElementById('grade2027_' + index).value;
+var modeSel = document.getElementById('subjMode_' + index + '_' + sanitizeSubjKey(cbEl.value));
+if (modeSel) {
+if (grade === "Membaca" && MEMBACA_CORE_SUBJECTS.includes(cbEl.value)) {
+modeSel.disabled = true;
+} else {
+modeSel.disabled = !cbEl.checked;
+}
+}
+if (cbEl.value === "Lain-lain (Nyatakan Subjek)") {
+var customWrap = document.getElementById('customSubjInputWrap_' + index);
+if (customWrap) customWrap.style.display = cbEl.checked ? "block" : "none";
+}
+syncCheckboxCardStyles(index);
+updateAsasMathNotice(index);
+calculateTotalFees();
+}
+
+function renderDec26HolidayBox(index, grade) {
+var decBox = document.getElementById('dec26HolidayBox_' + index);
+var titleEl = document.getElementById('dec26HolidayTitle_' + index);
+var subEl = document.getElementById('dec26HolidaySub_' + index);
+var gridEl = document.getElementById('dec26HolidayGrid_' + index);
+
+if (PRIMARY_GRADES.includes(grade)) {
+decBox.style.display = "block";
+titleEl.innerText = "📅 Program Cuti Sekolah Disember 2026 (Pilihan — Tahun 3 hingga Tahun 6)";
+subEl.innerHTML = '1 Subjek: <strong>RM 100</strong> | Pakej 2 Subjek: <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan: <strong>RM 5/subjek</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>.';
+gridEl.innerHTML =
+'<label class="subj-checkbox-card dec26-card">' +
+'<span class="subj-left">' +
+'<input type="checkbox" class="dec26-item-' + index + '" value="Asas BI" onchange="onDec26CheckboxToggle(' + index + ')">' +
+'<span class="custom-check"></span>' +
+'<span>Asas BI (DEC26)</span>' +
+'</span>' +
+'<span class="mat-tag">Bahan RM5</span>' +
+'</label>' +
+'<label class="subj-checkbox-card dec26-card">' +
+'<span class="subj-left">' +
+'<input type="checkbox" class="dec26-item-' + index + '" value="Asas Matematik" onchange="onDec26CheckboxToggle(' + index + ')">' +
+'<span class="custom-check"></span>' +
+'<span>Asas Matematik (DEC26)</span>' +
+'</span>' +
+'<span class="mat-tag">Bahan RM5</span>' +
+'</label>';
+} else if (LOWER_SEC_GRADES.includes(grade)) {
+decBox.style.display = "block";
+titleEl.innerText = "📅 Program Cuti Sekolah Disember 2026 (Pilihan — Tingkatan 1 hingga Tingkatan 3)";
+subEl.innerHTML = 'Kelas Intensif Algebra (Dis 2026): <strong>RM 180</strong> (Daftar Pelajar Baharu: <strong>RM 20</strong>; Bahan: <strong>RM 5</strong>) — Dikira sebagai <strong>Yuran Bulan Pertama (Dis 2026)</strong>. Jika mahu teruskan mulai Jan 2027, tanda <em>Kelas Intensif Algebra</em> di senarai subjek bawah.';
+gridEl.innerHTML =
+'<label class="subj-checkbox-card dec26-card" style="grid-column: 1 / -1;">' +
+'<span class="subj-left">' +
+'<input type="checkbox" class="dec26-item-' + index + '" value="Kelas Intensif Algebra" onchange="onDec26CheckboxToggle(' + index + ')">' +
+'<span class="custom-check"></span>' +
+'<span>Kelas Intensif Algebra (DEC26 — RM 180)</span>' +
+'</span>' +
+'<span class="mat-tag">Bahan RM5</span>' +
+'</label>';
+} else {
+decBox.style.display = "none";
+gridEl.innerHTML = "";
+}
+}
+
+function onChildGradeChange(index) {
+var grade = document.getElementById('grade2027_' + index).value;
+var lainLainBox = document.getElementById('lainLainBox_' + index);
+
+if (lainLainBox) {
+lainLainBox.style.display = (grade === "Lain-lain") ? "block" : "none";
+}
+
+var customWrap = document.getElementById('customSubjInputWrap_' + index);
+if (customWrap) customWrap.style.display = "none";
+
+updateClassFormatDropdownOptions(index);
+renderDec26HolidayBox(index, grade);
+loadSubjectsForChild(index);
+}
+
+function loadSubjectsForChild(index) {
+var ord = getOrdinal(index);
+var grade = document.getElementById('grade2027_' + index).value;
+var format = (grade === "Lain-lain") ? "Flexible" : document.getElementById('classFormat_' + index).value;
+var container = document.getElementById('subjectListContainer_' + index);
+var headerEl = document.getElementById('subjectBoxHeader_' + index);
+var pkgSec = document.getElementById('packageChoiceSection_' + index);
+var pkgSelect = document.getElementById('packageSelect_' + index);
+
+container.innerHTML = "";
+pkgSelect.innerHTML = "";
+
+if (headerEl) {
+if (grade === "Lain-lain") {
+headerEl.innerText = 'Senarai Subjek & Mod Kelas (Kumpulan Kecil / Personal)';
+} else {
+headerEl.innerText = (format === "Flexible")
+? ('Pilih Subjek & Saiz Kelas Pelajar ' + ord)
+: ('Pilih Subjek Pelajar ' + ord);
+}
+}
+
+if (format === "Flexible") {
+container.classList.add('flexible-grid');
+} else {
+container.classList.remove('flexible-grid');
+}
+
+var list = (format === "Regular") ? (subjectsDataRegular[grade] || []) : (subjectsDataFull[grade] || []);
+
+if (grade && format === "Regular" && grade !== "Lain-lain") {
+pkgSec.style.display = "block";
+if (grade === "Form 4" || grade === "Form 5") {
+pkgSelect.innerHTML = '<option value="PakejA">Pakej A (5 Subjek Teras - RM 190/bln)</option>' +
+'<option value="PakejB">Pakej B (5 Subjek Sains Tulen - RM 220/bln)</option>' +
+'<option value="PakejA_Plus">Pakej A + Tambahan Subjek</option>' +
+'<option value="PakejB_Plus">Pakej B + Tambahan Subjek</option>' +
+'<option value="Custom">Pilihan Subjek Sendiri (Custom)</option>';
+} else if (grade === "Tahun 4" || grade === "Tahun 5" || grade === "Tahun 6") {
+pkgSelect.innerHTML = '<option value="PakejAll">Semua Subjek (Pakej 5 Subjek - RM 180/bln)</option>' +
+'<option value="PakejAll_AsasMath">Pakej Penuh (5 subjek) + Kelas Asas Matematik (RM 230/bln)</option>' +
+'<option value="Custom">Pilihan Subjek Sendiri (Custom / Cuti Sekolah Sahaja)</option>';
+} else if (LOWER_SEC_GRADES.includes(grade)) {
+var coreSubCount = list.filter(function(s) { return s !== "Kelas Intensif Algebra"; }).length;
+var pkgPrice = (grade === "Form 1") ? "RM 180/bln" : "RM 200/bln";
+pkgSelect.innerHTML = '<option value="PakejAll">Semua Subjek (Pakej ' + coreSubCount + ' Subjek - ' + pkgPrice + ')</option>' +
+'<option value="PakejAll_Algebra">Pakej Penuh (' + coreSubCount + ' subjek) + Kelas Intensif Algebra (+RM 80)</option>' +
+'<option value="Custom">Pilihan Subjek Sendiri (Custom / Cuti Sekolah Sahaja)</option>';
+} else {
+var coreSubCount3 = list.filter(function(s) { return s !== "Kelas Asas Matematik"; }).length;
+var price3 = (grade === "Tahun 3") ? "RM 90/bln" : "RM 180/bln";
+pkgSelect.innerHTML = '<option value="PakejAll">Semua Subjek (Pakej ' + coreSubCount3 + ' Subjek - ' + price3 + ')</option>' +
+'<option value="Custom">Pilihan Subjek Sendiri (Custom / Cuti Sekolah Sahaja)</option>';
+}
+} else {
+pkgSec.style.display = "none";
+}
+
+if (!grade) {
+container.innerHTML = '<div class="empty-subj-hint">Sila pilih Tahun / Tingkatan terlebih dahulu.</div>';
+} else if (grade === "Lain-lain") {
+list.forEach(function(subjek) {
+var row = document.createElement('div');
+row.className = 'flex-subject-row';
+var modeId = 'subjMode_' + index + '_' + sanitizeSubjKey(subjek);
+row.innerHTML =
+'<label>' +
+'<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ', this)">' +
+'<span class="custom-check"></span>' +
+'<span>' + subjek + '</span>' +
+'</label>' +
+'<select id="' + modeId + '" class="flex-mode-select" disabled onchange="calculateTotalFees()">' +
+'<option value="SmallGroup">Kumpulan Kecil (RM 140)</option>' +
+'<option value="Personal">Personal 1-to-1 (RM 240)</option>' +
+'</select>';
+container.appendChild(row);
+});
+} else if (grade === "Membaca" && format === "Flexible") {
+var coreHeader = document.createElement('div');
+coreHeader.className = 'flex-group-divider';
+coreHeader.innerText = '1. Subjek Kelas Membaca (Kelas Biasa — Pilih sekurang-kurangnya satu):';
+container.appendChild(coreHeader);
+
+MEMBACA_CORE_SUBJECTS.forEach(function(subjek) {
+var row = document.createElement('div');
+row.className = 'flex-subject-row';
+var modeId = 'subjMode_' + index + '_' + sanitizeSubjKey(subjek);
+row.innerHTML =
+'<label>' +
+'<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ', this)">' +
+'<span class="custom-check"></span>' +
+'<span>' + subjek + '</span>' +
+'</label>' +
+'<select id="' + modeId + '" class="flex-mode-select" disabled>' +
+'<option value="Regular">Kelas Biasa</option>' +
+'</select>';
+container.appendChild(row);
+});
+
+var extraHeader = document.createElement('div');
+extraHeader.className = 'flex-group-divider';
+extraHeader.style.marginTop = '6px';
+extraHeader.innerText = '2. Subjek Tambahan Pilihan (Kumpulan Kecil / Personal Sahaja — Pilihan):';
+container.appendChild(extraHeader);
+
+MEMBACA_FLEX_EXTRA_SUBJECTS.forEach(function(subjek) {
+var row = document.createElement('div');
+row.className = 'flex-subject-row';
+var modeId = 'subjMode_' + index + '_' + sanitizeSubjKey(subjek);
+row.innerHTML =
+'<label>' +
+'<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ', this)">' +
+'<span class="custom-check"></span>' +
+'<span>' + subjek + '</span>' +
+'</label>' +
+'<select id="' + modeId + '" class="flex-mode-select" disabled onchange="calculateTotalFees()">' +
+'<option value="SmallGroup">Kumpulan Kecil</option>' +
+'<option value="Personal">Personal (1-to-1)</option>' +
+'</select>';
+container.appendChild(row);
+});
+} else if (grade === "Tahun 3" && format === "Flexible") {
+var t3RegHeader = document.createElement('div');
+t3RegHeader.className = 'flex-group-divider';
+t3RegHeader.innerText = '1. Subjek Kelas Biasa / Kumpulan Kecil / Personal:';
+container.appendChild(t3RegHeader);
+
+TAHUN3_REGULAR_SUBJECTS.forEach(function(subjek) {
+var row = document.createElement('div');
+row.className = 'flex-subject-row';
+var modeId = 'subjMode_' + index + '_' + sanitizeSubjKey(subjek);
+row.innerHTML =
+'<label>' +
+'<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ', this)">' +
+'<span class="custom-check"></span>' +
+'<span>' + subjek + '</span>' +
+'</label>' +
+'<select id="' + modeId + '" class="flex-mode-select" disabled onchange="calculateTotalFees()">' +
+'<option value="Regular">Kelas Biasa</option>' +
+'<option value="SmallGroup">Kumpulan Kecil</option>' +
+'<option value="Personal">Personal (1-to-1)</option>' +
+'</select>';
+container.appendChild(row);
+});
+
+var t3ExtraHeader = document.createElement('div');
+t3ExtraHeader.className = 'flex-group-divider';
+t3ExtraHeader.style.marginTop = '6px';
+t3ExtraHeader.innerText = '2. Subjek Tambahan Tahun 3 (Kumpulan Kecil / Personal Sahaja — Tiada Kelas Biasa):';
+container.appendChild(t3ExtraHeader);
+
+TAHUN3_FLEX_EXTRA_SUBJECTS.forEach(function(subjek) {
+var row = document.createElement('div');
+row.className = 'flex-subject-row';
+var modeId = 'subjMode_' + index + '_' + sanitizeSubjKey(subjek);
+row.innerHTML =
+'<label>' +
+'<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ', this)">' +
+'<span class="custom-check"></span>' +
+'<span>' + subjek + '</span>' +
+'</label>' +
+'<select id="' + modeId + '" class="flex-mode-select" disabled onchange="calculateTotalFees()">' +
+'<option value="SmallGroup">Kumpulan Kecil</option>' +
+'<option value="Personal">Personal (1-to-1)</option>' +
+'</select>';
+container.appendChild(row);
+});
+} else {
+list.forEach(function(subjek) {
+var matPrice = getMaterialRateForSubject(grade, subjek);
+if (format === "Flexible") {
+var row = document.createElement('div');
+row.className = 'flex-subject-row';
+var modeId = 'subjMode_' + index + '_' + sanitizeSubjKey(subjek);
+row.innerHTML =
+'<label>' +
+'<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ', this)">' +
+'<span class="custom-check"></span>' +
+'<span>' + subjek + ' <small style="color:var(--text-muted); font-weight:400;">(Bahan RM' + matPrice + ')</small></span>' +
+'</label>' +
+'<select id="' + modeId + '" class="flex-mode-select" disabled onchange="calculateTotalFees()">' +
+'<option value="Regular">Kelas Biasa</option>' +
+'<option value="SmallGroup">Kumpulan Kecil</option>' +
+'<option value="Personal">Personal (1-to-1)</option>' +
+'</select>';
+container.appendChild(row);
+} else {
+var label = document.createElement('label');
+label.className = 'subj-checkbox-card';
+label.innerHTML =
+'<span class="subj-left">' +
+'<input type="checkbox" class="subj-item-' + index + '" value="' + subjek + '" onchange="onSubjectCheckboxToggle(' + index + ', this)">' +
+'<span class="custom-check"></span>' +
+'<span>' + subjek + '</span>' +
+'</span>' +
+'<span class="mat-tag">Bahan RM' + matPrice + '</span>';
+container.appendChild(label);
+}
+});
+}
+
+if (grade && format === "Regular" && grade !== "Lain-lain") {
+handleChildPackageChange(index);
+} else {
+syncCheckboxCardStyles(index);
+updateAsasMathNotice(index);
+calculateTotalFees();
+}
+}
+
+function handleChildPackageChange(index) {
+var grade = document.getElementById('grade2027_' + index).value;
+var pkg = document.getElementById('packageSelect_' + index).value;
+var checkboxes = document.querySelectorAll('.subj-item-' + index);
+var pakejA = ["Bahasa Melayu", "Bahasa Inggeris", "Matematik", "Sains", "Sejarah"];
+var pakejB = ["Matematik", "Matematik Tambahan", "Fizik", "Kimia", "Biologi"];
+
+checkboxes.forEach(function(cb) {
+if (grade === "Form 4" || grade === "Form 5") {
+if (pkg === "PakejA") {
+cb.checked = pakejA.includes(cb.value);
+cb.disabled = true;
+} else if (pkg === "PakejB") {
+cb.checked = pakejB.includes(cb.value);
+cb.disabled = true;
+} else if (pkg === "PakejA_Plus") {
+if (pakejA.includes(cb.value)) {
+cb.checked = true;
+cb.disabled = true;
+} else {
+cb.checked = false;
+cb.disabled = false;
+}
+} else if (pkg === "PakejB_Plus") {
+if (pakejB.includes(cb.value)) {
+cb.checked = true;
+cb.disabled = true;
+} else {
+cb.checked = false;
+cb.disabled = false;
+}
+} else {
+cb.disabled = false;
+}
+} else {
+if (pkg === "PakejAll") {
+cb.checked = (cb.value !== "Kelas Asas Matematik" && cb.value !== "Kelas Intensif Algebra");
+cb.disabled = true;
+} else if (pkg === "PakejAll_AsasMath" || pkg === "PakejAll_Algebra") {
+cb.checked = true;
+cb.disabled = true;
+} else {
+cb.disabled = false;
+if (pkg === "Custom" && getSelectedDec26Subjects(index).length > 0) {
+cb.checked = false;
+}
+}
+}
+});
+
+syncCheckboxCardStyles(index);
+updateAsasMathNotice(index);
+calculateTotalFees();
+}
+
+function computeMonthlyFee(grade, format, pkgVal, selectedSubjectNames, selectedSubjectItems) {
+var count = selectedSubjectNames.length;
+if (count === 0) return 0;
+
+if (grade === "Lain-lain" && Array.isArray(selectedSubjectItems)) {
+var lainTotal = 0;
+selectedSubjectItems.forEach(function(item) {
+if (item.mode === "Personal") lainTotal += 240;
+else lainTotal += 140;
+});
+return lainTotal;
+}
+
+if (format === "Flexible" && Array.isArray(selectedSubjectItems)) {
+var regSubjs = [];
+var smallCount = 0;
+var personalCount = 0;
+
+selectedSubjectItems.forEach(function(item) {
+if (item.mode === "SmallGroup") smallCount++;
+else if (item.mode === "Personal") personalCount++;
+else regSubjs.push(item.rawName || item.name);
+});
+
+var regTotal = regSubjs.length > 0 ? computeMonthlyFee(grade, "Regular", "Custom", regSubjs) : 0;
+var smallTotal = smallCount * 140;
+var personalRate = (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") ? 240 : 200;
+var personalTotal = personalCount * personalRate;
+
+return regTotal + smallTotal + personalTotal;
+}
+
+if (format === "SmallGroup") {
+return count * 140;
+}
+if (format === "Personal") {
+return (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") ? (count * 240) : (count * 200);
+}
+
+if (grade === "Membaca") {
+return (count === 2 || pkgVal === "PakejAll") ? 180 : 100;
+}
+
+if (grade === "Tahun 3" || grade === "Tahun 4" || grade === "Tahun 5" || grade === "Tahun 6") {
+var hasAsasMath = selectedSubjectNames.includes("Kelas Asas Matematik");
+var normalCount = hasAsasMath ? (count - 1) : count;
+
+if (hasAsasMath) {
+if (normalCount === 0) return 100;
+if (normalCount === 1) return 135;
+if (normalCount === 2) return 165;
+if (normalCount === 3) return 200;
+return 230;
+}
+
+if (grade === "Tahun 3") {
+return (normalCount >= 2) ? 90 : 60;
+}
+if (normalCount === 1) return 60;
+if (normalCount >= 4) return 180;
+return normalCount * 45;
+}
+
+if (grade === "Form 1" || grade === "Form 2" || grade === "Form 3") {
+var hasAlgebra = selectedSubjectNames.includes("Kelas Intensif Algebra");
+var normalSecCount = hasAlgebra ? (count - 1) : count;
+
+if (hasAlgebra) {
+if (normalSecCount === 0) return 100;
+var normalSubjFee = (grade === "Form 1")
+? ((normalSecCount >= 4) ? 180 : (normalSecCount * 45))
+: ((normalSecCount >= 5) ? 200 : (normalSecCount * 45));
+return normalSubjFee + 80;
+}
+
+if (grade === "Form 1") {
+if (normalSecCount === 1) return 60;
+if (normalSecCount >= 4) return 180;
+return normalSecCount * 45;
+} else {
+if (normalSecCount === 1) return 60;
+if (normalSecCount >= 5) return 200;
+return normalSecCount * 45;
+}
+}
+
+if (grade === "Form 4" || grade === "Form 5") {
+var hasAddMath = selectedSubjectNames.includes("Matematik Tambahan");
+
+if (count === 1) {
+return hasAddMath ? 80 : 60;
+}
+
+if (count < 5) {
+if (hasAddMath) {
+var nonAddMathCount = count - 1;
+return (nonAddMathCount * 45) + 70;
+}
+return count * 45;
+}
+
+if (count === 5) {
+return hasAddMath ? 220 : 190;
+}
+
+var extraSubjects = count - 5;
+if (hasAddMath) {
+var otherExtra = extraSubjects - 1;
+return 190 + 70 + (otherExtra * 45);
+}
+return 190 + (extraSubjects * 45);
+}
+
+return (count === 1) ? 60 : count * 45;
+}
+
+function getMonthlyFormulaDescription(grade, format, pkgVal, selectedSubjectNames, selectedSubjectItems, monthlyFee) {
+var count = selectedSubjectNames.length;
+if (count === 0) return "";
+
+if (grade === "Lain-lain" && Array.isArray(selectedSubjectItems)) {
+var smallC = selectedSubjectItems.filter(function(x) { return x.mode !== "Personal"; }).length;
+var persC = selectedSubjectItems.filter(function(x) { return x.mode === "Personal"; }).length;
+var partsLain = [];
+if (smallC > 0) partsLain.push(smallC + " Kump. Kecil × RM 140");
+if (persC > 0) partsLain.push(persC + " Personal × RM 240");
+return partsLain.join(" + ");
+}
+
+if (format === "Flexible" && Array.isArray(selectedSubjectItems)) {
+var regItems = selectedSubjectItems.filter(function(x) { return x.mode === "Regular"; });
+var smallItems = selectedSubjectItems.filter(function(x) { return x.mode === "SmallGroup"; });
+var persItems = selectedSubjectItems.filter(function(x) { return x.mode === "Personal"; });
+var parts = [];
+if (regItems.length > 0) {
+var rFee = computeMonthlyFee(grade, "Regular", "Custom", regItems.map(function(x) { return x.rawName || x.name; }));
+parts.push(regItems.length + " Kelas Biasa (RM " + rFee + ")");
+}
+if (smallItems.length > 0) {
+parts.push(smallItems.length + " Kump. Kecil × RM 140");
+}
+if (persItems.length > 0) {
+var pRate = (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") ? 240 : 200;
+parts.push(persItems.length + " Personal × RM " + pRate);
+}
+return "Gabungan Fleksibel: " + parts.join(" + ");
+}
+
+if (format === "SmallGroup") {
+return count + " subjek × RM 140 (Kadar Kumpulan Kecil)";
+}
+if (format === "Personal") {
+var pRate = (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") ? 240 : 200;
+return count + " subjek × RM " + pRate + " (Kadar Personal 1-to-1)";
+}
+if (grade === "Membaca") {
+return (count === 2) ? "Pakej 2 Subjek Membaca (BM & BI)" : "1 Subjek Membaca (RM 100)";
+}
+if (grade === "Tahun 3" || grade === "Tahun 4" || grade === "Tahun 5" || grade === "Tahun 6") {
+var hasAsasMath = selectedSubjectNames.includes("Kelas Asas Matematik");
+var normalCount = hasAsasMath ? (count - 1) : count;
+if (hasAsasMath) {
+if (normalCount === 0) return "Kelas Asas Matematik sahaja (RM 100)";
+if (normalCount === 1) return "1 Subjek Biasa + Kelas Asas Matematik (Pakej RM 135)";
+if (normalCount === 2) return "2 Subjek Biasa + Kelas Asas Matematik (Pakej RM 165)";
+if (normalCount === 3) return "3 Subjek Biasa + Kelas Asas Matematik (Pakej RM 200)";
+return "Pakej Penuh 5 Subjek + Kelas Asas Matematik (RM 230)";
+}
+if (grade === "Tahun 3") {
+return (normalCount >= 2) ? "Pakej 2 Subjek Tahun 3 (BI & Matematik)" : "1 Subjek Tahun 3 (Kadar Tunggal RM 60)";
+}
+if (normalCount === 1) return "1 Subjek (Kadar Tunggal RM 60)";
+if (normalCount >= 4) return "Pakej Penuh (" + normalCount + " subjek = RM 180)";
+return normalCount + " subjek × RM 45";
+}
+if (grade === "Form 1" || grade === "Form 2" || grade === "Form 3") {
+var hasAlgebra = selectedSubjectNames.includes("Kelas Intensif Algebra");
+var normalSecCount = hasAlgebra ? (count - 1) : count;
+if (hasAlgebra) {
+if (normalSecCount === 0) return "Kelas Intensif Algebra solo (RM 100)";
+return normalSecCount + " subjek biasa + Kelas Intensif Algebra (+RM 80)";
+}
+if (grade === "Form 1") {
+if (normalSecCount === 1) return "1 Subjek (Kadar Tunggal RM 60)";
+if (normalSecCount >= 4) return "Pakej Penuh Tingkatan 1 (" + normalSecCount + " subjek = RM 180)";
+return normalSecCount + " subjek × RM 45";
+} else {
+if (normalSecCount === 1) return "1 Subjek (Kadar Tunggal RM 60)";
+if (normalSecCount >= 5) return "Pakej Penuh (" + normalSecCount + " subjek = RM 200)";
+return normalSecCount + " subjek × RM 45";
+}
+}
+if (grade === "Form 4" || grade === "Form 5") {
+var hasAddMath = selectedSubjectNames.includes("Matematik Tambahan");
+if (count === 1) return hasAddMath ? "1 Subjek Matematik Tambahan (RM 80)" : "1 Subjek Teras/Elektif (RM 60)";
+if (count < 5) {
+if (hasAddMath) return (count - 1) + " subjek × RM 45 + Add Math RM 70";
+return count + " subjek × RM 45";
+}
+if (count === 5) return hasAddMath ? "Pakej B (5 Subjek Sains Tulen = RM 220)" : "Pakej A (5 Subjek Teras = RM 190)";
+var extra = count - 5;
+if (hasAddMath) return "Pakej A (RM 190) + Add Math (RM 70) + " + (extra - 1) + " subjek × RM 45";
+return "Pakej (RM 190) + " + extra + " subjek tambahan × RM 45";
+}
+return "";
+}
+
+function getMaterialFormulaDescription(grade, selectedSubjectNames, dec26Subjs, isDec26Only, totalMatFee) {
+if (isDec26Only) {
+return dec26Subjs.length + " subjek Cuti Dis 2026 × RM 5 = RM " + totalMatFee;
+}
+
+var parts = [];
+if (grade === "Form 4" || grade === "Form 5" || grade === "Lain-lain") {
+var rm50List = [];
+var rm35List = [];
+selectedSubjectNames.forEach(function(s) {
+if (s === "Matematik" || s === "Matematik Tambahan" || s === "Fizik") rm50List.push(s);
+else rm35List.push(s);
+});
+if (rm50List.length > 0) parts.push(rm50List.length + " subjek (RM 50: " + rm50List.join(", ") + ")");
+if (rm35List.length > 0) parts.push(rm35List.length + " subjek × RM 35");
+} else if (selectedSubjectNames.length > 0) {
+parts.push(selectedSubjectNames.length + " subjek Sesi 2027 × RM 35");
+}
+
+var dec26MatCount = 0;
+if (dec26Subjs.includes("Asas BI")) dec26MatCount++;
+if (dec26Subjs.includes("Asas Matematik") && !selectedSubjectNames.includes("Kelas Asas Matematik")) dec26MatCount++;
+if (dec26Subjs.includes("Kelas Intensif Algebra") && !selectedSubjectNames.includes("Kelas Intensif Algebra")) dec26MatCount++;
+if (dec26MatCount > 0) {
+parts.push(dec26MatCount + " subjek Cuti Dis 2026 × RM 5");
+}
+
+return parts.join(" + ") + " = RM " + totalMatFee;
 }
 
 function calculateTotalFees() {
-    var grandTotalInitial = 0;
-    var grandTotalMonthly = 0;
-    var cardsHTML = "";
-    var waLines = [];
-    var monthlyListHTML = [];
-    var monthlyListWA = [];
+var grandTotalInitial = 0;
+var grandTotalMonthly = 0;
+var hasAnyNextMonthFee = false;
 
-    for (var i = 1; i <= activeChildCount; i++) {
-        var ord = getOrdinal(i);
-        var labelTitle = "Anak " + ord;
-        var grade = document.getElementById('grade2027_' + i).value;
-        var isLama = document.getElementById('radioLama_' + i).checked;
-        var checkedCheckboxes = Array.from(document.querySelectorAll('.subj-item-' + i + ':checked'));
-        var selectedNames = checkedCheckboxes.map(function(cb) { return cb.value; });
+var htmlBlocks = [];
+var plainBlocks = [];
+var monthlyHtmlRows = [];
+var monthlyPlainLines = [];
 
-        if (!grade || selectedNames.length === 0) {
-            continue;
-        }
+for (var i = 1; i <= activeChildCount; i++) {
+var ord = getOrdinal(i);
+var studentLabel = "PELAJAR " + ord.toUpperCase();
+var gradeSelect = document.getElementById('grade2027_' + i);
+var grade = gradeSelect ? gradeSelect.value : "";
+var dec26Subjs = getSelectedDec26Subjects(i);
+var selectedItems = getSelectedSubjectsWithFormat(i);
+var selectedRawNames = selectedItems.map(function(s) { return s.rawName; });
+var selectedDisplayNames = selectedItems.map(function(s) { return s.name; });
+var isLama = isOldStudentMap[i] === true;
+var hasDec26 = (dec26Subjs.length > 0);
+var isDec26Only = (hasDec26 && selectedItems.length === 0);
 
-        var regFee = isLama ? 0 : 25;
-        var regFormula = isLama ? "Pelajar Lama PTTD (Dikecualikan)" : "Pelajar Baharu (Bayaran sekali sahaja)";
-
-        var format = document.getElementById('classFormat_' + i).value;
-        var pkgSelect = document.getElementById('packageSelect_' + i);
-        var pkgVal = pkgSelect ? pkgSelect.value : "Custom";
-
-        var monthlyResult = computeMonthlyFeeWithExplanation(grade, format, pkgVal, selectedNames);
-        var monthlyFee = monthlyResult.amount;
-
-        var materialFeeTotal = 0;
-        var rm50Subjects = [];
-        var rm35Subjects = [];
-
-        selectedNames.forEach(function(subjek) {
-            var rate = getMaterialRateForSubject(grade, subjek);
-            materialFeeTotal += rate;
-            if (rate === 50) rm50Subjects.push(subjek);
-            else rm35Subjects.push(subjek);
-        });
-
-        var matFormulaParts = [];
-        if (rm35Subjects.length > 0) matFormulaParts.push(rm35Subjects.length + " subjek × RM 35");
-        if (rm50Subjects.length > 0) matFormulaParts.push(rm50Subjects.length + " subjek (" + rm50Subjects.join(", ") + ") × RM 50");
-        var matFormula = matFormulaParts.join(" + ");
-
-        var childTotal = regFee + materialFeeTotal + monthlyFee;
-        grandTotalInitial += childTotal;
-        grandTotalMonthly += monthlyFee;
-
-        cardsHTML += `
-            <div class="breakdown-item-card">
-                <div class="breakdown-header">
-                    <span>${labelTitle} • ${getGradeDisplayName(grade)}</span>
-                    <span class="subj-count-pill">${selectedNames.length} Subjek</span>
-                </div>
-                <div class="selected-subj-list">
-                    <strong>Subjek:</strong> ${selectedNames.join(", ")}
-                </div>
-
-                <div class="calc-row">
-                    <div class="calc-desc">
-                        <strong>1. Yuran Pendaftaran</strong>
-                        <span class="calc-formula">${regFormula}</span>
-                    </div>
-                    <div class="calc-amount">RM ${regFee}</div>
-                </div>
-
-                <div class="calc-row">
-                    <div class="calc-desc">
-                        <strong>2. Yuran Bahan (Tahunan)</strong>
-                        <span class="calc-formula">${matFormula}</span>
-                    </div>
-                    <div class="calc-amount">RM ${materialFeeTotal}</div>
-                </div>
-
-                <div class="calc-row">
-                    <div class="calc-desc">
-                        <strong>3. Yuran Bulan Pertama</strong>
-                        <span class="calc-formula">${monthlyResult.explanation}</span>
-                    </div>
-                    <div class="calc-amount">RM ${monthlyFee}</div>
-                </div>
-
-                <div class="subtotal-bar">
-                    <span>Jumlah Permulaan (${labelTitle})</span>
-                    <span>RM ${childTotal}</span>
-                </div>
-            </div>
-        `;
-
-        monthlyListHTML.push(`<div>• <strong>${labelTitle}:</strong> RM ${monthlyFee} / bulan <span style="color:#64748B;">(${monthlyResult.explanation})</span></div>`);
-        monthlyListWA.push(`• ${labelTitle.toUpperCase()}: RM ${monthlyFee}/bulan`);
-
-        waLines.push(
-            `👤 *${labelTitle.toUpperCase()}* (${getGradeDisplayName(grade)})\n` +
-            `Subjek: ${selectedNames.join(", ")}\n` +
-            `- Pendaftaran: RM ${regFee}\n` +
-            `- Bahan Tahunan: RM ${materialFeeTotal} (${matFormula})\n` +
-            `- Bulan Pertama: RM ${monthlyFee} (${monthlyResult.explanation})\n` +
-            `*Jumlah Permulaan: RM ${childTotal}*`
-        );
-    }
-
-    var outputContainer = document.getElementById('detailedBreakdownContainer');
-    var waBtn = document.getElementById('btnWhatsAppShare');
-    var mobileTotalText = document.getElementById('mobileTotalText');
-
-    if (mobileTotalText) {
-        mobileTotalText.textContent = "RM " + grandTotalInitial;
-    }
-
-    if (cardsHTML === "") {
-        plainTextSummaryForWA = "";
-        if (waBtn) waBtn.href = "#";
-        outputContainer.innerHTML = `
-            <div class="empty-receipt">
-                Pilih <strong>Tahun / Tingkatan</strong> dan tanda <strong>Subjek</strong> di sebelah kiri untuk melihat pecahan yuran di sini.
-            </div>
-        `;
-    } else {
-        var totalMonthlyFooter = monthlyListHTML.length > 1
-            ? `<div style="border-top:1px solid #B6D4CE; margin-top:7px; padding-top:7px; font-weight:800; color:var(--primary);">Jumlah Yuran Bulanan Keseluruhan = RM ${grandTotalMonthly} / bulan</div>`
-            : "";
-
-        outputContainer.innerHTML = `
-            ${cardsHTML}
-            <div class="grand-total-box">
-                <div class="grand-total-row">
-                    <span>JUMLAH YURAN PERMULAAN</span>
-                    <span class="grand-total-amount">RM ${grandTotalInitial}</span>
-                </div>
-                <div class="grand-total-sub">
-                    Termasuk Pendaftaran + Bahan Tahunan + Yuran Bulan Pertama
-                </div>
-            </div>
-            <div class="monthly-summary-box">
-                <div style="font-weight:800; margin-bottom:4px; color:var(--primary);">Yuran Mulai Bulan Kedua & Seterusnya:</div>
-                ${monthlyListHTML.join("")}
-                ${totalMonthlyFooter}
-            </div>
-        `;
-
-        plainTextSummaryForWA =
-            waLines.join("\n\n") +
-            `\n\n-------------------------\n` +
-            `*JUMLAH YURAN PERMULAAN: RM ${grandTotalInitial}*\n` +
-            `📅 *Yuran Bulan Kedua & Seterusnya:*\n` +
-            monthlyListWA.join("\n") +
-            (monthlyListWA.length > 1 ? `\n*Jumlah Bulanan: RM ${grandTotalMonthly}/bulan*` : "");
-
-        if (waBtn) {
-            waBtn.href = buildWhatsAppUrl(plainTextSummaryForWA);
-        }
-    }
+if (!grade || (selectedItems.length === 0 && !hasDec26)) {
+continue;
 }
 
-function handleWhatsAppClick(e) {
-    if (!plainTextSummaryForWA) {
-        e.preventDefault();
-        alert("Sila pilih Tahun/Tingkatan dan tanda sekurang-kurangnya satu subjek terlebih dahulu.");
-        return false;
-    }
-    return true;
+var regFee = isLama ? 0 : (hasDec26 ? 20 : 25);
+var regFormula = isLama
+? "Pelajar Lama PTTD (Pengecualian Yuran Daftar)"
+: (hasDec26 ? "Pelajar Baharu Program Cuti Sekolah Dis 2026 (RM 20)" : "Pelajar Baharu (Kadar Tetap RM 25)");
+
+var dec26Fee = 0;
+var dec26Formula = "";
+if (hasDec26) {
+if (LOWER_SEC_GRADES.includes(grade)) {
+dec26Fee = 180;
+dec26Formula = "Kelas Intensif Algebra Cuti Dis 2026 (RM 180)";
+} else {
+dec26Fee = (dec26Subjs.length >= 2) ? 180 : 100;
+dec26Formula = (dec26Subjs.length >= 2)
+? "Pakej 2 Subjek Cuti Sekolah Dis 2026 (RM 180)"
+: "1 Subjek Cuti Sekolah Dis 2026 (RM 100)";
+}
+}
+
+var formatSelect = document.getElementById('classFormat_' + i);
+var format = (grade === "Lain-lain") ? "Flexible" : (formatSelect ? formatSelect.value : "Regular");
+var formatLabel = (grade === "Lain-lain")
+? "Kumpulan Kecil / Personal"
+: (format === "Regular" ? "Kelas Biasa" : (format === "SmallGroup" ? "Kumpulan Kecil" : (format === "Personal" ? "Personal" : "Kelas Fleksibel")));
+var pkgSelect = document.getElementById('packageSelect_' + i);
+var pkgVal = pkgSelect ? pkgSelect.value : "Custom";
+
+var s27MonthlyFee = computeMonthlyFee(grade, format, pkgVal, selectedRawNames, selectedItems);
+var monthlyFormula = getMonthlyFormulaDescription(grade, format, pkgVal, selectedRawNames, selectedItems, s27MonthlyFee);
+
+var materialFeeTotal = 0;
+if (isDec26Only) {
+materialFeeTotal = dec26Subjs.length * 5;
+} else {
+selectedRawNames.forEach(function(subjek) {
+materialFeeTotal += getMaterialRateForSubject(grade, subjek);
+});
+if (dec26Subjs.includes("Asas BI")) {
+materialFeeTotal += 5;
+}
+if (dec26Subjs.includes("Asas Matematik") && !selectedRawNames.includes("Kelas Asas Matematik")) {
+materialFeeTotal += 5;
+}
+if (dec26Subjs.includes("Kelas Intensif Algebra") && !selectedRawNames.includes("Kelas Intensif Algebra")) {
+materialFeeTotal += 5;
+}
+}
+var materialFormula = getMaterialFormulaDescription(grade, selectedRawNames, dec26Subjs, isDec26Only, materialFeeTotal);
+
+var firstMonthFee = hasDec26 ? dec26Fee : s27MonthlyFee;
+var firstMonthLabel = hasDec26 ? "Yuran Bulan Pertama (Cuti Dis 2026)" : "Yuran Bulan Pertama";
+var firstMonthFormula = hasDec26 ? dec26Formula : monthlyFormula;
+
+var childTotal = regFee + materialFeeTotal + firstMonthFee;
+grandTotalInitial += childTotal;
+
+var gradeDisplay = getGradeDisplayName(grade);
+var durationTxt = "";
+if (grade === "Lain-lain") {
+var lvlEl = document.getElementById('lainLainLevel_' + i);
+var durEl = document.getElementById('lainLainDuration_' + i);
+if (lvlEl && lvlEl.value.trim()) gradeDisplay = "Lain-lain: " + lvlEl.value.trim();
+if (durEl && durEl.value.trim()) durationTxt = durEl.value.trim();
+}
+
+var totalSubjCount = selectedItems.length + dec26Subjs.length;
+var s27SubjText = (format === "Flexible")
+? selectedItems.map(function(s) { return s.display; }).join(", ")
+: selectedDisplayNames.join(", ");
+
+var subjBoxLines = [];
+if (durationTxt) subjBoxLines.push("<strong>Tempoh Kelas:</strong> " + escapeHTML(durationTxt));
+if (hasDec26) subjBoxLines.push("<strong>Cuti Dis 2026:</strong> " + escapeHTML(dec26Subjs.join(", ")));
+if (selectedItems.length > 0) subjBoxLines.push("<strong>Subjek Sesi 2027:</strong> " + escapeHTML(s27SubjText));
+
+var cardHTML = `
+<div class="breakdown-item-card">
+<div class="breakdown-header">
+<span>👤 ${studentLabel} (${escapeHTML(gradeDisplay)} • ${formatLabel})</span>
+<span class="subj-count-pill">${totalSubjCount} Subjek</span>
+</div>
+<div class="selected-subj-list">${subjBoxLines.join("<br>")}</div>
+
+<div class="calc-row">
+<div class="calc-desc">
+<strong>Yuran Pendaftaran</strong>
+<span class="calc-formula">${regFormula}</span>
+</div>
+<div class="calc-amount">RM ${regFee}</div>
+</div>
+
+<div class="calc-row">
+<div class="calc-desc">
+<strong>Yuran Bahan & Modul</strong>
+<span class="calc-formula">${materialFormula}</span>
+</div>
+<div class="calc-amount">RM ${materialFeeTotal}</div>
+</div>
+
+<div class="calc-row">
+<div class="calc-desc">
+<strong>${firstMonthLabel}</strong>
+<span class="calc-formula">${firstMonthFormula}</span>
+</div>
+<div class="calc-amount">RM ${firstMonthFee}</div>
+</div>
+
+<div class="subtotal-bar">
+<span>Jumlah Permulaan Pelajar ${ord}</span>
+<span>RM ${childTotal}</span>
+</div>
+</div>
+`;
+htmlBlocks.push(cardHTML);
+
+var plainCard = "👤 " + studentLabel + " (" + gradeDisplay + " - " + formatLabel + " - " + totalSubjCount + " Subjek)\n";
+if (durationTxt) plainCard += "   • Tempoh Kelas: " + durationTxt + "\n";
+if (hasDec26) plainCard += "   • Cuti Sekolah Dis 2026: " + dec26Subjs.join(", ") + "\n";
+if (selectedItems.length > 0) plainCard += "   • Subjek Sesi 2027: " + s27SubjText + "\n";
+plainCard += "   • Yuran Pendaftaran = RM " + regFee + " (" + regFormula + ")\n";
+plainCard += "   • Yuran Bahan = RM " + materialFeeTotal + " (" + materialFormula + ")\n";
+plainCard += "   • " + firstMonthLabel + " = RM " + firstMonthFee + "\n";
+plainCard += "   *Jumlah Yuran Permulaan Pelajar " + ord + " = RM " + childTotal + "*";
+plainBlocks.push(plainCard);
+
+if (isDec26Only) {
+monthlyHtmlRows.push(
+'<div style="display:flex; justify-content:space-between;">' +
+'<span>Pelajar ' + ord + ' (' + escapeHTML(gradeDisplay) + ')</span>' +
+'<strong>Tiada (Cuti Dis 2026 sahaja)</strong>' +
+'</div>'
+);
+monthlyPlainLines.push("Pelajar " + ord + " (" + gradeDisplay + ") = Tiada (Cuti Sekolah Dis 2026 sahaja)");
+} else {
+hasAnyNextMonthFee = true;
+grandTotalMonthly += s27MonthlyFee;
+var monthTag = hasDec26 ? " [Bermula Jan 2027]" : "";
+monthlyHtmlRows.push(
+'<div style="display:flex; justify-content:space-between;">' +
+'<span>Pelajar ' + ord + ' (' + escapeHTML(gradeDisplay) + ')' + escapeHTML(monthTag) + '</span>' +
+'<strong>RM ' + s27MonthlyFee + '</strong>' +
+'</div>'
+);
+monthlyPlainLines.push("Pelajar " + ord + " (" + gradeDisplay + ") = RM " + s27MonthlyFee + monthTag);
+}
+}
+
+var container = document.getElementById('detailedBreakdownContainer');
+var mobileTotalText = document.getElementById('mobileTotalText');
+
+if (htmlBlocks.length === 0) {
+container.innerHTML = '<div class="empty-receipt">Pilih <strong>Tahun / Tingkatan</strong> dan tanda <strong>Subjek</strong> di sebelah kiri untuk melihat pecahan yuran di sini.</div>';
+if (mobileTotalText) mobileTotalText.innerText = "RM 0";
+plainTextFeeSummary = "";
+return;
+}
+
+if (mobileTotalText) {
+mobileTotalText.innerText = "RM " + grandTotalInitial;
+}
+
+var fullHTML = htmlBlocks.join("") + `
+<div class="grand-total-box">
+<div class="grand-total-row">
+<span>JUMLAH YURAN PERMULAAN</span>
+<span class="grand-total-amount">RM ${grandTotalInitial}</span>
+</div>
+<div class="grand-total-sub">Merangkumi Yuran Pendaftaran + Bahan + Bulan Pertama</div>
+</div>
+
+<div class="monthly-summary-box">
+<div style="font-weight: 800; color: var(--primary); margin-bottom: 4px;">📅 Yuran Mulai Bulan Kedua & Seterusnya:</div>
+${monthlyHtmlRows.join("")}
+${(monthlyHtmlRows.length > 1 && hasAnyNextMonthFee) ? `<div style="border-top: 1px dashed #9CC2BC; margin-top: 6px; padding-top: 6px; display:flex; justify-content:space-between; font-weight:800; color:var(--primary);"><span>Jumlah Yuran Bulanan Keseluruhan</span><span>RM ${grandTotalMonthly}</span></div>` : ''}
+</div>
+`;
+
+container.innerHTML = fullHTML;
+
+var plainOutput = "📋 *ANGGARAN YURAN PUSAT TUISYEN TERAJU DIDIK (SESI 2027)*\n\n";
+plainOutput += plainBlocks.join("\n\n") + "\n\n";
+plainOutput += "----------------------------------------\n";
+plainOutput += "*JUMLAH YURAN PERMULAAN KESELURUHAN = RM " + grandTotalInitial + "*\n\n";
+plainOutput += "📅 *Yuran mulai bulan kedua & seterusnya:*\n";
+plainOutput += monthlyPlainLines.join("\n");
+if (monthlyPlainLines.length > 1 && hasAnyNextMonthFee) {
+plainOutput += "\n*Jumlah Yuran Bulanan = RM " + grandTotalMonthly + "*";
+}
+
+plainTextFeeSummary = plainOutput;
+}
+
+function copyFeeSummary() {
+if (!plainTextFeeSummary) {
+alert("Sila pilih Tahun/Tingkatan dan sekurang-kurangnya satu subjek terlebih dahulu.");
+return;
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(plainTextFeeSummary).then(function() {
+alert("✅ Ringkasan kiraan yuran telah disalin!");
+}).catch(function() {
+fallbackCopyText(plainTextFeeSummary);
+});
+} else {
+fallbackCopyText(plainTextFeeSummary);
+}
+}
+
+function fallbackCopyText(text) {
+var ta = document.createElement("textarea");
+ta.value = text;
+document.body.appendChild(ta);
+ta.select();
+document.execCommand("copy");
+document.body.removeChild(ta);
+alert("✅ Ringkasan kiraan yuran telah disalin!");
 }
 
 function scrollToSummary() {
-    var el = document.getElementById('summarySection');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+var el = document.getElementById('summarySection');
+if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function resetCalculator() {
-    document.getElementById('childrenContainer').innerHTML = "";
-    activeChildCount = 0;
-    addChildBlock(true);
+if (confirm("Adakah anda pasti ingin menetapkan semula kalkulator kepada 1 pelajar kosong?")) {
+document.getElementById('childrenContainer').innerHTML = "";
+activeChildCount = 0;
+isOldStudentMap = {};
+plainTextFeeSummary = "";
+addChildBlock(true);
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 }
 
 addChildBlock(true);
